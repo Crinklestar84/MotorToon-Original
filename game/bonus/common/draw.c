@@ -1,5 +1,6 @@
 /* Bonus games: single pieces of the picture. `slot` is a place in the list of what is drawn: later places lie further behind. */
 #include "bonus_game.h"
+#include <stddef.h>
 void packets_begin(u8 *room) { packet_next = (u32 *)(void *)(room + 1024); }
 u32 *packet_room(s32 words) { u32 *p = packet_next; packet_next += words; return p; }
 void packet_add(u32 *slot, u32 *packet) {

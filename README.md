@@ -1,5 +1,7 @@
 # Motor Toon Grand Prix 2 (USA) - native C port
 
+**Downloads:** [Windows](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/v1.0), [Linux](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/linux-v1.0). You need your own copy of the game.
+
 The game's own MIPS code translated to C (`tools/recomp.py`), running on a native replacement of the
 console's hardware (`src/`). No emulator, no BIOS file. Personal use: nothing from the disc is in git;
 `gen/`, `work/`, `disc/` and `play/` are made from your disc and must not be shared.
@@ -52,8 +54,22 @@ Tests: `python tests/test_recomp.py` (translator); `sh tools/run.sh <outdir> <fr
 
 The test scripts look for your disc image at `disc/game.cue`; set `CUE` (or `MT_DISC`) to use another place. SDL3 3.4.22 (32-bit, MinGW development files, unchanged) is included in `ext/sdl3_32` under its own license, `ext/sdl3_32/share/licenses/SDL3/LICENSE.txt`.
 
+## Linux
+
+`play_linux/` and `dist/MotorToon-linux.tar.gz`: a 32-bit x86 program (SSE2, C library 2.17 of 2013 or newer) for 32-bit and 64-bit Linux, with its own SDL3.
+The picture is worked out by the processor and shown with OpenGL (or without, if there is none). `setup/linux/README.txt` is the player's guide.
+
+Building, also from Windows, with zig as the compiler: zig in `ext/tools/zig`, SDL3's source in `ext/src`, Debian's i386 headers in `ext/sysroot`; then
+`sh tools/sdl_linux.sh`, `python tools/clean.py work/clean`, `cmake -G Ninja -B build_linux -DCLEAN=ON -DCMAKE_TOOLCHAIN_FILE=tools/linux.cmake`,
+`ninja -C build_linux mt_clean MotorToonLinux`, `python tools/pack_linux.py`.
+What is only for Linux: `platform/pc/memory_linux.c` (memory at the PS1's addresses), `src/drive_linux.c` (a CD in a drive; not tested with a real one).
+Modern controllers steer and accelerate by degrees: `src/gamepad.c` answers as the neGcon, which the game knows (only in the Linux version, and not in the bonus games).
+To try it without a window: `mt_clean game.cue FRAMES -A FRAME:FRAMES:X:LT:RT:BUTTONS,... -V FILE`.
+
+The finished SDL3 3.4.22 for it is in `ext/sdl3_linux`, so only zig is needed (on the path or in `ext/tools/zig`); `ext/src` and `ext/sysroot` are for building SDL3 again.
+
 ## Developers
 
-C version, Windows version and installer: Crinklestar.
+C version, Windows and Linux versions, installer: Crinklestar.
 
 The original PlayStation game belongs to Sony Computer Entertainment; this is an unofficial fan project.

@@ -25,6 +25,7 @@ static u32 pad_buf[2], pad_on, pad_word;   /* pad_word: older games' single word
 static u32 pad_bits(void) {              /* pressed = 0, the pad's two bytes swapped, pad 1 in the low half */
     u32 w = 0; for (int p = 0; p < 2; p++) { u32 b = host_pad(p), v = b == ~0u ? 0xffff : ~b & 0xffff; w |= ((v >> 8 | v << 8) & 0xffff) << p * 16; } return w;
 }
+u8 pad_four[4]; int pad_real;
 int pad_kinds[2] = {0x41, 0x41};         /* the first byte of what a controller answers; the test host can plug in others */
 /* The four bytes after the buttons: the steering of a neGcon (0x23) or the sticks of an analog pad (0x53). Without left or right it swings slowly */
 static void pad_sticks(u32 a, int kind, u32 b) {
@@ -37,7 +38,7 @@ static void pads(void) {
     for (int p = 0; p < 2; p++) if (pad_buf[p]) {
         u32 b = host_pad(p);
         if (b == ~0u) { wr8(pad_buf[p], 0xff); continue; }
-        wr8(pad_buf[p], 0); wr8(pad_buf[p] + 1, (u8)pad_kinds[p]); if (pad_kinds[p] != 0x41) pad_sticks(pad_buf[p] + 4, pad_kinds[p], b); wr8(pad_buf[p] + 2, (u8)~b); wr8(pad_buf[p] + 3, (u8)~(b >> 8));
+        wr8(pad_buf[p], 0); wr8(pad_buf[p] + 1, (u8)pad_kinds[p]); if (!p && pad_real) { if (pad_kinds[0] != 0x41) for (int i = 0; i < 4; i++) wr8(pad_buf[0] + 4 + i, pad_four[i]); } else if (pad_kinds[p] != 0x41) pad_sticks(pad_buf[p] + 4, pad_kinds[p], b); wr8(pad_buf[p] + 2, (u8)~b); wr8(pad_buf[p] + 3, (u8)~(b >> 8));
     }
 }
 #ifdef CLEAN                             /* without Sony's library: platform/pc/system.c is told of the interrupts */

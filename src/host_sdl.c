@@ -4,11 +4,15 @@
 #include <stdlib.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#if !defined _WIN32 && defined CLEAN
+#define STEERING                         /* controllers steer and accelerate by degrees: src/gamepad.c */
+#include "gamepad.h"
+#endif
 int drive_open(char *letter);
 static SDL_Window *win; static SDL_Renderer *ren; static SDL_Texture *tex; static int tw, th; static SDL_AudioStream *aud; static SDL_Gamepad *pads[2];
 static FILE *logfile; static char base[1024], disc[1024]; static u64 next_t; static int fast;
 void logf_(const char *f, ...) { if (!logfile) return; va_list v; va_start(v, f); fprintf(logfile, "[%u] ", frame_count); vfprintf(logfile, f, v); fputc('\n', logfile); va_end(v); fflush(logfile); }
-void host_fatal(const char *m) { logf_("FATAL %s", m); SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Motor Toon Grand Prix", m, win); }
+void host_fatal(const char *m) { logf_("FATAL %s", m); fprintf(stderr, "%s\n", m); SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Motor Toon Grand Prix", m, win); }
 static void quit(void) { SDL_Quit(); exit(0); }
 
 /* PlayStation bits: select l3 r3 start up right down left l2 r2 l1 r1 triangle circle cross square */
@@ -19,6 +23,21 @@ static const struct { SDL_GamepadButton b; int bit; } btn[] = { {SDL_GAMEPAD_BUT
 u32 host_pad(int p) {
     u32 b = 0; SDL_Gamepad *g = pads[p]; if (p && !g) return ~0u;
     if (!p) { const bool *k = SDL_GetKeyboardState(0); if (!k[SDL_SCANCODE_LALT] && !k[SDL_SCANCODE_RALT]) for (size_t i = 0; i < SDL_arraysize(keys); i++) if (k[keys[i].k]) b |= 1u << keys[i].bit; }
+#ifdef STEERING
+    if (!p) {                            /* the game sees the kind of controller that was used last */
+        static int in_use; Gamepad n = {0};
+        if (g) {
+            static const struct { SDL_GamepadButton b; int as; } as[] = { {SDL_GAMEPAD_BUTTON_SOUTH, GP_A}, {SDL_GAMEPAD_BUTTON_EAST, GP_B}, {SDL_GAMEPAD_BUTTON_WEST, GP_X}, {SDL_GAMEPAD_BUTTON_NORTH, GP_Y}, {SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, GP_LB}, {SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, GP_RB},
+                {SDL_GAMEPAD_BUTTON_BACK, GP_BACK}, {SDL_GAMEPAD_BUTTON_START, GP_START}, {SDL_GAMEPAD_BUTTON_DPAD_UP, GP_UP}, {SDL_GAMEPAD_BUTTON_DPAD_RIGHT, GP_RIGHT}, {SDL_GAMEPAD_BUTTON_DPAD_DOWN, GP_DOWN}, {SDL_GAMEPAD_BUTTON_DPAD_LEFT, GP_LEFT} };
+            for (size_t i = 0; i < SDL_arraysize(as); i++) if (SDL_GetGamepadButton(g, as[i].b)) n.buttons |= as[i].as;
+            n.x = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX); n.y = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY);
+            n.lt = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFT_TRIGGER); n.rt = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
+        }
+        if (!g || b) in_use = 0; else if (n.buttons || abs(n.x) > 8000 || abs(n.y) > 16000 || n.lt > 4000 || n.rt > 4000) in_use = 1;
+        pad_real = in_use && gamepad_can_steer(); pad_kinds[0] = pad_real ? 0x23 : 0x41;
+        if (pad_real) return gamepad_step(&n, pad_four);
+    }
+#endif
     if (g) {
         for (size_t i = 0; i < SDL_arraysize(btn); i++) if (SDL_GetGamepadButton(g, btn[i].b)) b |= 1u << btn[i].bit;
         int x = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTX), y = SDL_GetGamepadAxis(g, SDL_GAMEPAD_AXIS_LEFTY);
@@ -62,7 +81,7 @@ static void events(void) {
         if (e.key.scancode == SDL_SCANCODE_F2 && !e.key.repeat) { set_sharp(sharp % HI_MAX + 1); save_settings(); }
         if (e.key.scancode == SDL_SCANCODE_TAB) fast = 1; if (e.key.scancode == SDL_SCANCODE_F1 && !e.key.repeat) choose_game(); break;
     case SDL_EVENT_KEY_UP: if (e.key.scancode == SDL_SCANCODE_TAB) { fast = 0; next_t = 0; } break;
-    case SDL_EVENT_GAMEPAD_ADDED: for (int i = 0; i < 2; i++) if (!pads[i]) { pads[i] = SDL_OpenGamepad(e.gdevice.which); break; } break;
+    case SDL_EVENT_GAMEPAD_ADDED: for (int i = 0; i < 2; i++) if (!pads[i]) { pads[i] = SDL_OpenGamepad(e.gdevice.which); logf_("controller %d: %s", i + 1, pads[i] ? SDL_GetGamepadName(pads[i]) : SDL_GetError()); break; } break;
     case SDL_EVENT_GAMEPAD_REMOVED: for (int i = 0; i < 2; i++) if (pads[i] && SDL_GetGamepadID(pads[i]) == e.gdevice.which) { SDL_CloseGamepad(pads[i]); pads[i] = 0; } break;
     }
 }
@@ -79,10 +98,17 @@ void host_frame(void) {
     if (!next_t || n > next_t + per * 4) next_t = n; if (n < next_t) SDL_DelayPrecise(next_t - n); next_t += per;
 }
 /* ---- choosing the disc ---- */
-static volatile int picked; static void SDLCALL chosen(void *u, const char *const *f, int i) { (void)u; (void)i; if (f && *f) { SDL_strlcpy(disc, *f, sizeof disc); picked = 1; } else picked = 2; }
+static volatile int picked; static void SDLCALL chosen(void *u, const char *const *f, int i) { (void)u; (void)i; if (f && *f) { SDL_strlcpy(disc, *f, sizeof disc); picked = 1; } else picked = f ? 2 : 3; }
 static int choose(void) {
     char err[1200] = "", letter, cfg[1100]; SDL_snprintf(cfg, sizeof cfg, "%sdisc.txt", base);
     if (!*disc) { FILE *f = fopen(cfg, "rb"); if (f) { size_t n = fread(disc, 1, sizeof disc - 1, f); disc[n] = 0; fclose(f); } }
+#ifndef _WIN32                           /* an image in the game's folder is found without asking; Windows has the installer for that */
+    if (!*disc) for (int k = 0; k < 2; k++) {
+        int n = 0; char **l = SDL_GlobDirectory(base, k ? "*.bin" : "*.cue", SDL_GLOB_CASEINSENSITIVE, &n);
+        for (int i = 0; l && i < n; i++) { char full[2100]; SDL_snprintf(full, sizeof full, "%s%s", base, l[i]); if (disc_open(full, err, sizeof err)) { logf_("playing from %s", l[i]); SDL_free(l); return 1; } }
+        SDL_free(l); err[0] = 0;
+    }
+#endif
     if (!*disc && drive_open(&letter)) { logf_("playing from drive %c:", letter); return 1; }
     for (;;) {
         if (*disc) {
@@ -95,6 +121,7 @@ static int choose(void) {
         SDL_MessageBoxData d = {SDL_MESSAGEBOX_INFORMATION, win, "Motor Toon Grand Prix", msg, 3, b, 0}; int id = 0; SDL_ShowMessageBox(&d, &id); if (id <= 0) return 0;
         if (id == 2) { SDL_strlcpy(disc, "drive", sizeof disc); continue; }
         static const SDL_DialogFileFilter ft[] = {{"Disc image", "cue;bin"}}; picked = 0; SDL_ShowOpenFileDialog(chosen, 0, win, ft, 1, 0, false); while (!picked) { SDL_Event e; SDL_WaitEventTimeout(&e, 20); } if (picked == 2) disc[0] = err[0] = 0;
+        if (picked == 3) { disc[0] = 0; SDL_snprintf(err, sizeof err, "The window for choosing a file cannot be shown (%s).\nPut the .cue and .bin files into the folder of the game and start it again.", SDL_GetError()); }
     }
 }
 int main(int c, char **v) {
@@ -102,13 +129,19 @@ int main(int c, char **v) {
 #ifdef CLEAN
     if (!mem_map()) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Motor Toon", "The memory the game needs is not free. Please start it again.", 0); return 1; }
 #endif
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Motor Toon", SDL_GetError(), 0); return 1; }
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) { fprintf(stderr, "Motor Toon cannot start: %s\n", SDL_GetError()); SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Motor Toon", SDL_GetError(), 0); return 1; }
     SDL_strlcpy(base, SDL_GetBasePath(), sizeof base); SDL_snprintf(p, sizeof p, "%slog.txt", base); logfile = fopen(p, "w");
     SDL_snprintf(c1, sizeof c1, "%scard1.mcd", base); SDL_snprintf(c2, sizeof c2, "%scard2.mcd", base); card_path[0] = c1; card_path[1] = c2;
     if (c > 1) SDL_strlcpy(disc, v[1], sizeof disc); (void)frames;
-    if (!SDL_CreateWindowAndRenderer("Motor Toon Grand Prix", 1280, 960, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY, &win, &ren)) { host_fatal(SDL_GetError()); return 1; }
+    int ww = 1280, wh = 960;
+#ifndef _WIN32                           /* older screens are smaller, and older processors need an easier picture until F2 says otherwise */
+    SDL_Rect room; if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(), &room) && room.h > 200) { int most = room.h - room.h / 12; if (wh > most) wh = most; if (wh * 4 / 3 > room.w) wh = room.w * 3 / 4; ww = wh * 4 / 3; }
+    { int n = SDL_GetNumLogicalCPUCores(); sharp = n >= 4 ? HI_MAX : n >= 2 ? 2 : 1; }
+#endif
+    if (!SDL_CreateWindowAndRenderer("Motor Toon Grand Prix", ww, wh, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY, &win, &ren)) { host_fatal(SDL_GetError()); return 1; }
+    logf_("display %s, drawn by %s", SDL_GetCurrentVideoDriver(), SDL_GetRendererName(ren));
     if (!choose()) return 0;
     SDL_snprintf(setfile, sizeof setfile, "%ssettings.txt", base); load_settings();
-    SDL_AudioSpec a = {SDL_AUDIO_S16LE, 2, 44100}; aud = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &a, 0, 0); if (aud) { static u8 z[44100 / 25 * 4]; SDL_PutAudioStreamData(aud, z, sizeof z); SDL_ResumeAudioStreamDevice(aud); }
+    SDL_AudioSpec a = {SDL_AUDIO_S16LE, 2, 44100}; aud = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &a, 0, 0); if (aud) { static u8 z[44100 / 25 * 4]; SDL_PutAudioStreamData(aud, z, sizeof z); SDL_ResumeAudioStreamDevice(aud); } logf_("sound %s", aud ? SDL_GetCurrentAudioDriver() : SDL_GetError());
     machine_reset(); bios_run(); return 0;
 }

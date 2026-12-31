@@ -132,7 +132,13 @@ void pad_feel_draw(PadFeel *f) {
 }
 s32 pad_feel_run(void) {
     PadFeel f; f.done = f.missing = f.turn = 0; f.curve = pad_curve;
+#ifdef TRACK_FILES                          /* the PC version: here a modern controller's stick turns the wheel and does not move the mark */
+    extern int stick_only_steers; stick_only_steers = 1;
+#endif
     menu_loop(MENU_ONE, &f, (MenuStep)pad_feel_step, (MenuDraw)pad_feel_draw);
+#ifdef TRACK_FILES
+    stick_only_steers = 0;
+#endif
     pad_curve = (u8)f.curve; return f.missing == 0;
 }
 /* Where is the middle? The player holds the controller straight and presses a button */

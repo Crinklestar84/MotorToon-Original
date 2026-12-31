@@ -1,5 +1,6 @@
 /* Submarine-X: the start and end of every picture, where it is seen from, and drawing the things on the sea. */
 #include "sub.h"
+#include <stddef.h>
 enum { M_WAVE = 18, M_SEA = 19, M_SHOT = 10 };                                                     /* models */
 enum { CLOSE = 0x400, NEARER = 0x200, LIGHT_BITS = 0xe00, SEE_THROUGH = 0x60000000 };              /* Thing.how */
 void bar_draw(u32 colour, s16 x, s16 y, s16 w, s16 h) {

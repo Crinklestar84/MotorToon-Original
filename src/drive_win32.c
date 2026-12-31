@@ -57,6 +57,6 @@ int drive_open(char *letter) {       /* first drive holding the game */
     }
     return 0;
 }
-#else
+#elif !defined __linux__
 int drive_open(char *letter) { (void)letter; return 0; }
 #endif

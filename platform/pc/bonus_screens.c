@@ -1,5 +1,6 @@
 /* PC, bonus games: Sony's 3D library, all but the models: the two screens, the view, the light, and the order of what is drawn. */
 #include "bonus_pc.h"
+#include <stdlib.h>
 #include <math.h>
 #include <stddef.h>
 enum { MOST_X = 1023, MOST_Y = 511, BY_CHIP = 4, KEPT_VIEWS = 20, FOG_FROM = 0x1400000, LINE_CLOCK = 0x1f801110, TURN = 4096, QUARTER = 1024 };

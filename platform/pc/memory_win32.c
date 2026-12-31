@@ -1,4 +1,5 @@
 /* PC (Windows): the PS1's memory at its own addresses. */
+#ifdef _WIN32
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -28,3 +29,4 @@ int mem_map(void) {
     if (!CreateProcessW(0, GetCommandLineW(), 0, 0, TRUE, 0, 0, 0, &s, &p)) return 0;
     WaitForSingleObject(p.hProcess, INFINITE); GetExitCodeProcess(p.hProcess, &code); ExitProcess(code);
 }
+#endif

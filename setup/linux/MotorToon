@@ -1,0 +1,42 @@
+#!/bin/sh
+# Starts Motor Toon Grand Prix. The game is a 32-bit program: a 64-bit Linux may first need its 32-bit parts, and then this says which.
+HERE=$(dirname "$(readlink -f "$0")")
+PATH=$PATH:/sbin:/usr/sbin
+tell() {
+    printf '%s\n' "$1" >&2
+    [ -n "$DISPLAY$WAYLAND_DISPLAY" ] || return
+    if command -v zenity > /dev/null; then zenity --error --no-markup --width=640 --title="Motor Toon Grand Prix" --text="$1" 2> /dev/null
+    elif command -v kdialog > /dev/null; then kdialog --title "Motor Toon Grand Prix" --error "$1" 2> /dev/null
+    elif command -v xmessage > /dev/null; then xmessage -center "$1"; fi
+}
+has() {          # is there a 32-bit x86 library of this name? (byte 5 of the file is 1 for 32-bit)
+    for f in $(ldconfig -p 2> /dev/null | sed -n "s/^[[:space:]]*$1 .*=> //p") /lib/$1 /lib32/$1 /usr/lib32/$1 /lib/i386-linux-gnu/$1 /usr/lib/i386-linux-gnu/$1 /usr/lib/i686-linux-gnu/$1 /usr/lib/$1; do
+        [ -r "$f" ] && [ "$(od -An -tu1 -j4 -N1 "$f" | tr -d ' ')" = 1 ] && return 0
+    done; return 1
+}
+missing=
+[ -e /lib/ld-linux.so.2 ] || missing="the 32-bit C library"
+for l in libX11.so.6 libXext.so.6; do has $l || missing="${missing:+$missing, }$l"; done
+has libasound.so.2 || has libpulse.so.0 || missing="${missing:+$missing, }a sound library"
+has libGL.so.1 || slow=1
+how="Install the 32-bit versions of these with your system's package program."
+if command -v apt-get > /dev/null; then
+    a=:i386; first="sudo dpkg --add-architecture i386 && sudo apt-get update && "; case $(uname -m) in i?86) a=; first=;; esac
+    s=libasound2; apt-cache show libasound2t64 > /dev/null 2>&1 && s=libasound2t64
+    p=; for l in libc6 libx11-6 libxext6 libxcursor1 libxi6 libxrandr2 libxfixes3 libxss1 libgl1-mesa-dri libgl1-mesa-glx $s libpulse0; do
+        [ $l = libgl1-mesa-glx ] && apt-cache show libgl1 > /dev/null 2>&1 && l=libgl1; p="$p $l$a"; done
+    how="Open a terminal and enter:
+
+${first}sudo apt-get install$p"
+elif command -v dnf > /dev/null; then how="Open a terminal and enter:
+
+sudo dnf install glibc.i686 libX11.i686 libXext.i686 libXcursor.i686 libXi.i686 libXrandr.i686 libXfixes.i686 libXScrnSaver.i686 mesa-libGL.i686 mesa-dri-drivers.i686 alsa-lib.i686 pulseaudio-libs.i686"
+elif command -v pacman > /dev/null; then how="Turn on the multilib repository in /etc/pacman.conf, then open a terminal and enter:
+
+sudo pacman -Syu lib32-glibc lib32-libx11 lib32-libxext lib32-libxcursor lib32-libxi lib32-libxrandr lib32-libxfixes lib32-libxss lib32-mesa lib32-alsa-lib lib32-libpulse"
+fi
+if [ -n "$missing" ]; then tell "This Linux lacks something the game needs: $missing.
+
+$how"; exit 1; fi
+[ -z "$slow" ] || printf '%s\n' "The graphics card will not be used, as 32-bit OpenGL is missing. The game works without it. $how" >&2
+exec "$HERE/motortoon.x86" "$@"

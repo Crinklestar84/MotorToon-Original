@@ -12,6 +12,7 @@ void program_loaded(const char *path) {
     path = plain(path); game_now = 0;
     for (const Game *g = games; g->file; g++) if (same(path, plain(g->file))) game_now = g;
     if (!game_now) { host_fatal("This version does not have the program the game asks for"); __builtin_trap(); }
+    { extern int stick_only_steers; stick_only_steers = 0; }
     functions_forget(); system_reset(); disc_reset(); movie_reset(); sound_reset();
 }
 void cpu_forget_programs(void) {}

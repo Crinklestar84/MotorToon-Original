@@ -4,6 +4,7 @@
 /build/
 /ext/*
 !/ext/sdl3_32/
+!/ext/sdl3_linux/
 *.bin
 *.cue
 *.exe
@@ -26,3 +27,6 @@ gen_check*/
 /play_clean/
 /dist/
 /disc/
+/build_linux/
+/build_sdl/
+/play_linux/

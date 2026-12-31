@@ -8,7 +8,21 @@ void host_fatal(const char *m) { logf_("FATAL %s", m); }
 extern const char *first_program;
 static u32 menu_since;                          /* a time written +N counts from the first main menu */
 static u32 when(const char **p) { char *e; int rel = **p == '+'; u32 f = strtoul(*p + rel, &e, 10); *p = e; return !rel ? f : menu_since ? menu_since + f : ~0u - 100000; }
-u32 host_pad(int port) { u32 b = 0; if (port) { extern int pad_kinds[2]; return pad_kinds[1] != 0x41 ? 0 : ~0u; } for (const char *p = pad; *p; ) { char *e; u32 f = when(&p); e = (char *)p; if (*e != ':') break; u32 v = strtoul(e + 1, &e, 16), n = 6; if (*e == ':') n = strtoul(e + 1, &e, 10); if (frame_count >= f && frame_count < f + n) b |= v; p = *e ? e + 1 : e; } return b; }
+#ifdef CLEAN
+#include "gamepad.h"
+static const char *modern;               /* -A FRAME:FRAMES:X:LT:RT:BUTTONS,... a modern controller (hexadecimal buttons: src/gamepad.h); -V writes down each picture what the first car does */
+static FILE *drive; static u32 modern_pad(void) {
+    Gamepad g = {0}; for (const char *p = modern; *p; ) { u32 f = when(&p); int n, x, l, r, k, used = 0; if (sscanf(p, ":%d:%d:%d:%d:%x%n", &n, &x, &l, &r, &k, &used) < 5) break; p += used; if (*p) p++; if (frame_count >= f && frame_count < f + n) { g.x = x ? x : g.x; g.lt |= l; g.rt |= r; g.buttons |= k; } }
+    pad_real = gamepad_can_steer(); pad_kinds[0] = pad_real ? 0x23 : 0x41; u32 b = gamepad_step(&g, pad_four);
+    if (drive) { u32 c = !strcmp(first_program ? first_program : "", "R.EXE") ? 0x800d55d0 : 0x800dc210; fprintf(drive, "%u %d %d %d %d %04x %d %d %d\n", frame_count, pad_four[0], pad_four[1], pad_four[2], (s32)rd32(c + 0x98), b, (s32)rd32(c + 0xb4), (s32)rd32(c + 0xb8), (s32)rd32(c + 0x90)); }
+    return b;
+}
+#endif
+u32 host_pad(int port) { u32 b = 0;
+#ifdef CLEAN
+    if (!port && modern) return modern_pad();
+#endif
+     if (port) { extern int pad_kinds[2]; return pad_kinds[1] != 0x41 ? 0 : ~0u; } for (const char *p = pad; *p; ) { char *e; u32 f = when(&p); e = (char *)p; if (*e != ':') break; u32 v = strtoul(e + 1, &e, 16), n = 6; if (*e == ':') n = strtoul(e + 1, &e, 10); if (frame_count >= f && frame_count < f + n) b |= v; p = *e ? e + 1 : e; } return b; }
 static FILE *wav; static u32 wav_n; static u64 sec_sum; static u32 sec_n, sec_clip;
 void host_audio(const s16 *s, int n) {
     if (!wav) return; fwrite(s, 4, n, wav); wav_n += n;
@@ -79,7 +93,11 @@ static u32 b_frame, b_name;
 static void launch(void) { if (frame_count >= b_frame && cpu.cop0[12] & 1) { hw_debug_hook = 0; logf_("asking for a bonus game"); R(4) = b_name; R(29) -= 64; call(0x8004cb28); } }
 int main(int c, char **v) {
     char err[600]; if (c < 3) return 2; last = atoi(v[2]);
-    for (int i = 3; i + 1 < c; i += 2) switch (v[i][1]) { case 's': shots = v[i + 1]; break; case 'q': shown = fopen(v[i + 1], "w"); gpu_shown = shown_note; break; case 'y': lead_load(v[i + 1]); break; case 'n': counter_at = strtoul(v[i + 1], 0, 16); break; case 'c': sums = fopen(v[i + 1], "w"); break; case 'e': every = atoi(v[i + 1]); break; case 'o': dir = v[i + 1]; break; case 'p': pad = v[i + 1]; break; case 'a': wav_open(v[i + 1]); break; case 'u': gpu_set_scale(atoi(v[i + 1])); break; case 'w': pokes = v[i + 1]; break; case 'j': { extern int pad_kinds[2]; sscanf(v[i + 1], "%x,%x", &pad_kinds[0], &pad_kinds[1]); break; } case 't': trace = fopen(v[i + 1], "w"); break; case 'g': { char *e; g_frame = strtoul(v[i + 1], &e, 10); g_name = e + 1; break; } case 'x': first_program = v[i + 1]; break; case 'b': { char *e; b_frame = strtoul(v[i + 1], &e, 10); b_name = strtoul(e + 1, 0, 16); hw_debug_hook = launch; break; } }
+    for (int i = 3; i + 1 < c; i += 2) switch (v[i][1]) { case 's': shots = v[i + 1]; break; case 'q': shown = fopen(v[i + 1], "w"); gpu_shown = shown_note; break; case 'y': lead_load(v[i + 1]); break; case 'n': counter_at = strtoul(v[i + 1], 0, 16); break; case 'c': sums = fopen(v[i + 1], "w"); break; case 'e': every = atoi(v[i + 1]); break; case 'o': dir = v[i + 1]; break; case 'p': pad = v[i + 1]; break;
+#ifdef CLEAN
+        case 'A': modern = v[i + 1]; break; case 'V': drive = fopen(v[i + 1], "w"); break;
+#endif
+         case 'a': wav_open(v[i + 1]); break; case 'u': gpu_set_scale(atoi(v[i + 1])); break; case 'w': pokes = v[i + 1]; break; case 'j': { extern int pad_kinds[2]; sscanf(v[i + 1], "%x,%x", &pad_kinds[0], &pad_kinds[1]); break; } case 't': trace = fopen(v[i + 1], "w"); break; case 'g': { char *e; g_frame = strtoul(v[i + 1], &e, 10); g_name = e + 1; break; } case 'x': first_program = v[i + 1]; break; case 'b': { char *e; b_frame = strtoul(v[i + 1], &e, 10); b_name = strtoul(e + 1, 0, 16); hw_debug_hook = launch; break; } }
 #ifdef HOOKS
     for (int i = 3; i + 1 < c; i += 2) if (v[i][1] == 'm') check_mode = v[i + 1][0] == 'o' ? 0 : v[i + 1][0] == 'n' ? 1 : v[i + 1][0] == 's' ? 3 : 2; else if (v[i][1] == 'k') check_every = atoi(v[i + 1]); else if (v[i][1] == 'r') check_seed = (u32)atoi(v[i + 1]) * 7919 + 1;
 #endif

@@ -77,6 +77,7 @@ int disc_find(const char *path, u32 *lba, u32 *size);
 int disc_read_file(const char *path, u8 *out, u32 max);
 
 /* host */
+extern int pad_kinds[2]; extern u8 pad_four[4]; extern int pad_real;      /* pad_real: the first controller's four bytes of steering and pedals are in pad_four */
 u32 host_pad(int port);               /* bits set = pressed, PlayStation order; ~0u = nothing connected */
 void host_frame(void);                /* called at each vertical blank */
 void host_audio(const s16 *stereo, int frames);
