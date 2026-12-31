@@ -91,7 +91,7 @@ Save from **Options** in the game, as on the PlayStation. There is no autosave. 
 | | |
 |:---:|:---:|
 | <img src="docs/images/waterfall.jpg" width="400" alt="Cars crossing a bridge in front of a waterfall"> | <img src="docs/images/grand-prix-r.jpg" width="400" alt="Grand Prix R, with a formula car"> |
-| <img src="docs/images/drivers.jpg" width="400" alt="Choosing a driver"> | <img src="docs/images/picture-4x.jpg" width="400" alt="Racing past the palm trees"> |
+| <img src="docs/images/drivers.jpg" width="400" alt="Choosing a driver"> | <img src="docs/images/plane.jpg" width="400" alt="A plane flying low over the island track"> |
 
 ## Problems?
 
