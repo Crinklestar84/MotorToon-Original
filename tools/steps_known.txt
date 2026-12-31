@@ -1,0 +1,52 @@
+body_springs             read: the same, compiled differently
+camera_start             read: the same, compiled differently
+car_lean                 read: the same, compiled differently
+car_motion_hover         only address arithmetic; 60 -> 120 is TIME(60) in start_dash
+car_motion_leaning       air_force and speeds_step know GP_R
+car_put                  read: the same, compiled differently
+car_size                 CAR_TYPES is 11
+car_start                read: the same, compiled differently
+car_touches              read: the same, compiled differently
+cars_clear               CAR_TYPES is 11
+catch_up_clear           read: the same, compiled differently
+count_draw               COUNT_STILL is TIME(8)
+demo_show                vehicle_load always loads the one car
+echo_step                read: the same, compiled differently
+effects_step             no storms
+free_run_menu            track_of
+heard_place              no storms
+jump_speed               read: the same, compiled differently
+landing_ring             SLIDING is TIME(30)
+levels_from_track        read: the same, compiled differently
+movie_next               R has no movies
+movie_rooms              R has no movies
+movie_set                R has no movies
+movie_start              R has no movies
+movie_stop               R has no movies
+opening_scene_play       read: the same, compiled differently
+options_enable_card      another number of options
+options_run              another number of options
+other_far                read: the same, compiled differently
+other_near               read: the same, compiled differently
+other_step               read: the same, compiled differently
+pad_analog_draw          read: the same, compiled differently
+pad_digital_draw         read: the same, compiled differently
+play_sound_of            read: the same, compiled differently
+player_begin_child       prints a debug text
+race_line_up             read: the same, compiled differently
+race_video               OF_R
+ranks_update             read: the same, compiled differently
+records_step             FIRST_TRACK, LAST_TRACK
+shadow_from_wheels       read: the same, compiled differently
+sky_draw                 read: the same, compiled differently
+sweep_camera             read: the same, compiled differently
+sweep_from_camera        read: the same, compiled differently
+things_step              no storms
+throttle_opens           OPENS_LOUD
+throttle_shuts           SHUTS_LOUD, NOTE_SHUT
+track_things_step        no storms
+video_list_lines         read: the same, compiled differently
+video_show               vehicle_load always loads the one car
+weapon_end               no storms
+weapon_steer             no storms
+weapon_step              no storms

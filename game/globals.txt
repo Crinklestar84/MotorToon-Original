@@ -1,0 +1,516 @@
+# address type name    (the original variables, at their original addresses)
+80088440 const s32 arctan_steps[30]
+80089480 u32 random_seed
+80089680 Body *body
+80089c84 s32 gravity
+8008c040 u32 shade
+8008ec84 DrawArea *draw_area
+8008ece0 const PadType pad_types[16]
+8008efa0 const s16 sine[4096]
+800930c8 s32 sound_level
+800e2e70 Node *pool_used
+800e2e74 Node *pool_free
+800e2e88 RaceState race_state
+800e3978 CarType car_types[CAR_TYPES]
+800e54d0 s32 springs_at_stop
+800e61a0 s32 crossing_x[2]
+800e61a8 s32 crossing_c[2]
+800e61b0 s32 crossings
+800e61c0 PadData pad_data[4]
+1f800180 u32 *packet_next
+1f80018c u32 *draw_slot
+800dd214 s32 laps_to_run
+800dd230 const GroundMap *ground_map
+800dd238 const TrackPath *track_path
+800dd27c s32 race_mode
+800dd488 s32 race_splits[8][5][2]
+800dd5c8 s32 long_race_splits[2][20][2]
+800dd708 s32 lap_times[2][5]
+800dd738 s32 race_time
+800dd7c8 s32 latest_car[2]
+800dd7d0 s32 latest_lap[2]
+800dd7d8 s32 latest_split[2]
+1f800000 SplitPoint split_points[10]
+1f800050 SplitPoint split_right[9]
+1f800098 SplitPoint split_left[9]
+1f8000e0 SplitPoint split_rows[2][9]
+1f800140 ClipPoint clip_spare[4]
+1f800000 ClipPoint clip_points[10]
+1f8000a0 ViewPoint view_points[4]
+1f800184 u32 *depth_slots
+1f800194 u16 depth_shift
+1f800198 s32 near_limit
+1f80019c s32 far_limit
+1f8001a0 u32 outside_bits
+1f8001ac const Box picture
+1f8001bc s32 split_area
+1f8001c2 u16 split_depth
+80089710 Body *motion
+800dd340 Vertex view_shape[9]
+800dd388 Corner view_corners[9]
+800dd3f8 Extent view_extent
+800e4494 s32 time_step
+1f800000 ViewWork view_work
+800840c0 const char no_time_text[12]
+8008905c s32 lean_enabled
+800896c4 const s32 landing_kind[16]
+800dd25c Guides *guides
+80089684 const s32 hit_direction[16]
+80089c80 s32 ground_hold
+80089c88 s32 slope_pull
+8008eac0 Body *spring_body
+800dd260 s32 body_time_step
+800e3490 Effect effects[16]
+80089064 s32 car_count
+8008906c s32 match_by_laps
+80089070 s32 points_to_win
+800897b0 const u8 physics_settings[5]
+80089c8c s32 physics_c8c
+80089c90 s32 hold_to_gravity
+80089c94 s32 physics_c94
+800dc210 Car cars[8]
+800dd0f0 s8 car_ranks[8]
+800dd460 s32 best_splits[5][2]
+800dd730 s32 best_lap
+800dd734 s32 best_lap_today
+800dd740 s8 race_order[5][2][8]
+800dd790 s32 order_times[8]
+800dd7b0 s32 match_points[2]
+800dd7b8 s32 match_lap
+800dd7bc s32 lead_laps
+800dd7c0 s32 lead_distance
+800dd7c4 s32 race_music
+800e2e80 s32 play_kind
+800e2eb8 Message message
+800e2ed8 char gap_text[16]
+800e3950 Curve curve_3950
+800dd440 Curve curve_d440
+800dd450 Curve curve_d450
+800e3930 Curve curve_3930
+800e3940 Curve curve_3940
+8008d058 const s32 curve_3950_at[6]
+8008d070 const s32 curve_3950_value[6]
+8008d088 const s32 curve_3950_count
+80089720 const s32 curve_d440_at[6]
+80089738 const s32 curve_d440_value[6]
+80089754 const s32 curve_d450_at[6]
+8008976c const s32 curve_d450_value[6]
+80089784 const s32 curve_d440_count
+8008d000 const s32 curve_3930_at[5]
+8008d014 const s32 curve_3930_value[5]
+8008d028 const s32 curve_3930_count
+8008d02c const s32 curve_3940_at[5]
+8008d040 const s32 curve_3940_value[5]
+8008d054 const s32 curve_3940_count
+8008d7e0 Body *car_body
+8008d7e4 const s32 pedal_curve[256]
+800dd26c s32 items_on
+80089068 s32 handicap
+8008d08c s32 catch_up_far
+8008d090 s32 catch_up_near
+8008d094 s32 catch_up_most
+8008d098 s32 handicap_far[2]
+8008d0a0 s32 handicap_near[2]
+8008d0a8 s32 handicap_most[2]
+8008d0b0 s32 rival_near_distance
+8008d0b4 s32 item_far_enough
+8008d0c0 const s8 item_triples[36][8]
+8008d1e0 const s8 match_items[3][4][16][8]
+8008d824 const s8 item_voice[20]
+8008cff0 s32 storm_time
+8008cff4 s32 storm_owner
+8008cff8 s32 quake_time
+8008cffc s32 quake_owner
+800e3148 Weapon weapons[8]
+800e38d0 Reel reels[2]
+800e3960 s8 reel_choice[3][8]
+800e4498 const u8 item_sets[10][10][3]
+800e3130 s32 weapon_reach[5]
+800e3450 EffectType effect_types[8]
+800e3920 s32 reel_copy[2][2]
+800dd20c const Model *models
+800dd220 s32 polygons_drawn
+8008cd9c s32 shell_picture
+8008ce10 const s32 smoke_pictures[5]
+8008ce90 const s32 blast_pictures[5]
+8008cef8 s32 puff_picture
+8008cf70 const s32 cloud_pictures[5]
+8008cf80 const s8 first_items[24]
+8008cf98 const s8 item_models[20]
+8008cfac const char *const item_names[17]
+8008ec90 Matrix *view_top
+8008ecc0 const Matrix view_plain
+800e5d80 Matrix views[32]
+1f800188 u32 *depth_last
+1f800196 u16 screen_distance
+1f8001a4 s32 screen_centre[2]
+1f8001ac s16 picture_box[4]
+1f8001b4 s32 near_scale
+1f8001b8 s32 fixed_depth
+1f8001c0 u16 split_near
+1f8000a0 ClipPoint clip_points_2[10]
+8008ec80 const s16 *display_at
+8008eca0 const Matrix view_none
+80089660 const Buttons no_buttons
+8008966c Buttons buttons_99
+800dd2d8 Buttons player_buttons[8]
+80089424 const s32 smoke_images[4]
+80089434 const s32 star_images[4]
+80089444 const s32 spark_images[3]
+80089450 const s32 dust_images[4][3]
+80089484 u32 show_seed
+80089488 const char *const place_names[9]
+800894ac s32 birds_turn
+800894b0 const s32 camera_back[9][4]
+80089540 const s32 camera_up[9][4]
+800895d0 const s32 camera_tilt[9][4]
+80089060 s32 detail_by_distance
+80084010 const char place_mark[4]
+800e4557 u8 show_places
+800dd0f8 s8 car_loaded[9]
+800dd108 Model *car_models[CAR_TYPES][3]
+800dd178 const Shapes *car_shapes[9][2]
+800dd1c0 Model *shadow_models[9]
+800dd1e8 const Shapes *shadow_shapes[9]
+800dd210 s32 camera_car
+800dd234 const PartMap *ground_squares
+800dd23c const Trees *ground_trees
+800dd244 Position camera
+800dd270 s32 scroll_x
+800dd274 s32 scroll_z
+800dd278 const Flares *ground_flares
+800dd280 CameraMove camera_move
+8008b2b8 PartOther ground_part_mover
+8008eae4 s32 hit_strength
+8008eae8 s32 hit_side
+8008eaec s32 hit_front
+80090fa0 const s32 tangent[2048]
+8008c030 const Font *const font_list[3]
+8008c03c TextState writer
+8008c06c const u8 button_letters[5][4]
+8008bc10 const Font font_small
+8008b810 const Letter letters_small[128]
+800845e0 const s16 pairs_big_at[128]
+800846e0 const u8 pairs_big[456][2]
+80084a70 const s8 pairs_small_at[128]
+80084af0 const u8 pairs_small[135][2]
+80084c00 const s8 pairs_title_at[128]
+80084c80 const u8 pairs_title[132][2]
+800e2f50 u32 *text_slot
+80089ca0 s32 keeping
+80089ca4 s32 kept_size
+80089ca8 u32 *kept_slot
+800dece0 u32 kept_words[64]
+800dede0 u32 kept_first
+800dede4 u32 *kept_last
+800e2eb0 Model *dial_model
+800e2ee8 s32 blink_count
+800e2ef0 char panel_text[5][16]
+800e457c u8 panel_style
+800e457d u8 map_shown
+800e457e u8 speed_shown_big
+800dd21c s32 tries_left
+8008b3f0 const Picture map_picture
+8008c080 const u16 face_modes[8]
+8008c090 const u32 face_looks[8]
+800e2e98 Sweep sweep
+8008e6f0 const s8 big_letter_parts[256]
+8008e770 Model *big_letters
+8008e8a0 const BigLetter *const big_words[16]
+8008b35c const u8 replay_music[9]
+8008b350 const u8 track_music[12]
+8008b2b0 Hook track_start
+8008b2b4 Hook track_step
+8008b2bc Hook track_draw
+8008b318 Asked track_echo
+800e2ea8 s32 echo_now
+8008a0b0 PoolPlace pool[128]
+800dd240 const GroundPlaces *ground_places
+800dd264 s32 storm_length
+800e5320 Replay replay
+# menus
+8008c5a0 MenuDraw menu_part
+8008c5a4 s32 menu_lens
+8008c5a8 s32 menu_farthest
+8008c5ac u32 menu_ok
+8008c5b0 const u8 track_picture_order[10]
+8008c5bc u16 wallpaper_time
+8008c5c0 u16 wallpaper_way
+8008c5c4 u16 wallpaper_x
+8008c5c8 u16 wallpaper_y
+8008c5cc const s8 wallpaper_ways[4][2]
+8008c5d4 u16 menu_things_turn
+8008c5d8 u16 menu_things_turn_back
+8008c5dc u16 menu_things_time
+8008c5e0 u16 menu_things_kind
+8008c5e4 const u8 menu_things[4][2]
+8008c5ec u8 rainbow_red
+8008c5f0 u8 rainbow_green
+8008c5f4 u8 rainbow_blue
+8008c5fc const u32 paper_colours[32]
+800e2f80 s16 menu_part_box[4]
+800e2f90 MenuColours menu_colours
+800e2fa8 Picture title_picture
+800e2fc8 Picture wallpaper
+800e2fd8 const u32 *wallpaper_files[51]
+800e30a8 Picture track_pictures[10]
+800e3120 s32 vehicle_turn
+800e3124 s32 other_agrees
+8008c67c MenuItem main_items[12]
+8008c70c Menu main_menu
+8008c734 MenuItem vehicle_items[10]
+8008c7ac Menu vehicle_menu
+8008c7d0 TrackChoice track_choices[10]
+8008c7e4 s32 track_chosen
+8008c9b8 const MenuColours colour_sets[8]
+8008ca78 Option options[OPTIONS]
+800890d4 const char *const track_names[12]
+8008907c const char *const vehicle_names[11]
+800890a8 const char *const short_vehicle_names[11]
+80089118 const char *const level_names[6]
+80086310 const char ok_text[4]
+80086660 const char choose_text[40]
+80086d10 const char options_text[40]
+80087178 const char records_text[40]
+80089074 s32 menu_port
+8008e634 s32 memory_card
+80089050 u32 *const packet_room[2]
+800897a0 s16 screen_box[4]
+800dd228 u8 *load_room
+800e4556 u8 auto_save
+800e4564 u8 menu_paper
+800e4565 u8 menu_shade_on
+800e4566 u8 menu_things_on
+800e4567 u8 menu_colour_set
+800e456d u8 music_on
+800e4574 u8 secret_vehicles
+800e4575 u8 open_tracks
+800e457b u8 all_options
+800e45c4 TrackRecords time_records[12]
+800e4b04 TrackRecords race_records[12]
+800e5044 Record free_run_records[10][5]
+# races
+800dd218 s32 race_level
+800e4554 u8 difficulty
+800e4558 u8 ghost_shown
+800e4559 u8 missile_view_on
+800e4576 u8 goodies[4]
+80089b90 LevelSettings level_settings
+80089bcc const u8 first_item_sets[180]
+8008b320 const char *const track_files[10]
+8008c148 const s8 rival_order[8][2][8]
+8008c1c8 const s8 chasing_rival[8][2]
+8008c730 s32 player_colours
+8008c128 Menu single_menu
+8008c264 Menu time_menu
+8008c308 Menu free_menu
+8008c3a0 Menu battle_options_menu
+8008c444 Menu battle_race_menu
+800e2f60 BattleSettings battle_settings
+80089058 Video *video_room
+80084e60 const char menu_keys[36]
+800852a8 const char cancel_keys[24]
+800851e0 const char laps_word[8]
+800851e8 const char points_word[8]
+# memory card, videos
+800aa210 u8 big_room[122880]
+800e5d80 const char *card_prefix
+800e5d84 s32 card_prefix_length
+8008ebd0 s32 card_was_bad
+800e2f70 s16 ghost_wanted_track
+8008e630 s32 saved_at
+8008c5f8 s32 first_paper
+800e4550 s32 save_magic
+800e4555 u8 lean_saved
+800e455c s16 view_angle
+800e4560 s32 played_seconds
+800e456c u8 sound_balance
+800e4584 u16 pad_settings[13]
+800e459e u8 pad_dead_zone
+800e459f u8 pad_curve
+8008d840 const u8 save_icon_colours[32]
+8008d860 const u8 save_icon[128]
+8008e638 const u8 video_icon_colours[32]
+8008e658 const u8 video_icon[128]
+80089104 const char *const difficulty_names[5]
+8008c470 MenuItem theater_items[10]
+8008c4e8 Menu theater_menu
+8008c510 const char *const video_titles[6]
+8008c530 const s8 name_keys[112]
+80085548 const char ok_cancel_keys[40]
+80085d70 const char video_keys[56]
+80085e6c const char name_help[68]
+80085f04 const char file_keys[56]
+# the race, recordings
+800dd300 Recording recordings[2]
+800dd2c0 s32 players_how
+800dd2c4 s32 pad_missing
+800dd2c8 u32 players_held[3]
+800dd43c s32 view_width
+800dd224 s32 things_drawn
+800e2eac s32 shot_from_track
+8008b3c8 Menu pause_menu
+8008b368 MenuItem pause_items[4]
+8008b398 MenuItem replay_pause_items[4]
+# controller settings, goodies, demo
+8008eb70 s32 pad_maker_now
+800e5530 Model *pad_model
+8008eb80 const PadType pad_type_extra
+800e45a0 s32 pad_code_size
+800e45a4 u8 pad_code[32]
+8008eb50 Menu goodies_menu
+8008eaf0 MenuItem goodies_items[8]
+8008ebb0 s32 demo_on
+8008ebb4 s32 demo_next
+800e53b0 s8 *name_letters
+800e53b4 Model *name_model
+800e53b8 SparkPool stars
+8008ea2c u32 star_seed
+800877e4 const u32 star_colours[8]
+800e53d0 u32 firework_seed
+800e53d4 const s8 *firework_ways
+80087870 const FireworkStage firework_stages[9]
+800e53e0 ResultStage result_stage
+800e5408 u8 stage_points[8]
+800e5410 u8 stage_order[8]
+800e5418 Swing stage_swings[3]
+800e5458 SparkPool fireworks
+8008795c const char points_title[20]
+80087970 const char total_points_title[28]
+800e5360 Movie *movie_now
+800ed4d0 s32 disc_waits
+800e5370 s32 opening_movie
+800e5378 OpeningShot opening_shot
+800e53a8 s32 opening_time
+8008e8e0 const OpeningScene opening_scenes[10]
+8008e958 const s32 opening_cuts[9]
+8008e97c const u8 opening_orders[5][5]
+8008e998 const s16 opening_shots[8][8]
+800e5470 s32 won_movies[8]
+800e5490 s32 lost_movies[8]
+800e54b0 char movie_name[32]
+8008ea50 const char *const movie_drivers[8]
+8008ea70 s32 ending_movie
+8008ea74 const char *const staff[9][2]
+80087a84 const char rights_text[92]
+800dd7e0 MusicState music_state
+80089790 s32 music_again
+80089794 s32 disc_time_next
+800dd808 u8 disc_times[4][4]
+800dd820 u8 file_list[4096]
+800de820 s32 file_base
+800897a8 ScreenState screen_state
+800de830 Display displays[2]
+80084110 const ScreenPlaces screen_places[4]
+8008ebe0 const ScreenKind screen_kinds[12]
+8008ec70 s32 screen_pal
+8008ec88 volatile s32 ticks_high
+8008ec8c u32 picture_began
+800e5340 LoadingState loading_state
+80089078 s32 vehicle_loaded
+80089040 s32 movie_tables_in
+80096be0 u8 shared_room[65536]
+800dd268 const u8 *track_extra
+80089cc0 s16 music_level
+80089cc8 const char *const music_files[7]
+80089ce4 const MusicPiece music_pieces[112]
+800dedf0 s32 music_sectors[7]
+800dee10 u8 sound_room[16384]
+800e2e10 SoundOrder sound_order
+800e2e58 SoundSetup sound_setup
+8008a064 s32 engine_started
+8008a068 s32 engine_second
+8008a06c const s32 effect_levels[11]
+8008a098 const s16 music_levels[11]
+80087ce4 const char hidden_text[5]
+800897c4 const CarTuning car_tunings[9]
+800de860 s32 all_curve_revs[9][16]
+800deaa0 s32 all_curve_forces[9][16]
+1f800000 Hearing hearing
+8008eae0 u32 heard_count
+800e54e0 HeardCar heard[4]
+80089030 s32 demo_turn
+800ef7f0 u8 free_room[1]
+8008d8e0 const TrackRecords first_time_records[12]
+8008de20 const TrackRecords first_race_records[12]
+8008e360 const Record first_free_run_records[9][5]
+8008ebc0 volatile s8 link_now
+8008ebc4 u8 link_greeted
+8008ebc8 volatile u8 link_put
+8008ebcc volatile u8 link_get
+800e5540 s32 link_file_in
+800e5544 s32 link_file_out
+800e5548 s32 link_event_in
+800e554c s32 link_event_failed
+800e5550 u8 link_out[8]
+800e5558 u8 link_in[8]
+800e5560 volatile u8 link_order[8]
+800e5568 u8 link_ring[256][8]
+800e5d68 u8 link_name[4]
+800e5d70 s32 card_events[4]
+800e5d90 s32 ticks_event
+800840e0 const char program_mark[8]
+800a9024 const u32 list_end[5]
+80083d04 const char card_name[13]
+800e6690 u8 key_states[24]
+800e66a8 u32 keys_on_wanted
+800e66ac u32 keys_off_wanted
+800e66b0 u32 echo_voices
+800e66b4 u32 echo_on_wanted
+800e66b8 u32 echo_off_wanted
+800e67e0 Envelope usual_envelope
+800e67ec SoundPlayer *player_in_use
+800e67f0 u32 heap_wanted
+800e6800 Heap sound_heap
+80095ad0 const s32 note_steps[13]
+800930c0 SoundPlayer *sound_player
+800930c4 SoundSets *sound_sets
+800930cc s32 sound_level_2
+800930d0 const char sound_index_name[8]
+800930d8 const char sound_data_name[8]
+80092fa0 const SoundSet sound_sets_shared[13]
+8009303c const SoundSet sound_sets_vehicle[11]
+80094ba8 const SoundName sound_scripts[42]
+80095600 const SoundName sound_steps[14]
+80095aa4 const SoundName sound_steps_2[4]
+80094c00 const s8 engine_waves[512]
+80094e00 const s32 engine_wobble[512]
+80095670 s32 engine_unused
+80095674 const EngineTones engine_tones[11]
+80095800 const s32 horn_samples[14]
+80095838 s32 horn_on
+8009583c s32 alarm_on
+80095a10 const OtherEngineType other_engine_types[12]
+80095aa0 void *others_there
+80088650 const u32 engine_kind
+800e6210 s32 sound_set_now
+800e6214 s32 echo_on
+800e6218 s32 echo_changed
+800e621c SoundQueue *sound_queue
+800e6220 s32 sound_order_count
+800e6224 void *sound_table_owner
+800e6228 u32 *sound_table
+800e622c s32 sound_left
+800e6230 s32 sound_right
+800e6240 Listener listener
+800e6250 LoopSound *engine_loops[6]
+800e6268 EngineSounds *engine_sound_set
+800e6270 EngineSounds engine_sounds
+800e6300 Engine *own_engine
+800e6304 s32 engine_clock
+800e6308 s32 skid_unused
+800e630c s32 skid_high_on
+800e6310 s32 skid_unused_2
+800e6314 s32 landing_from
+800e6318 s32 ring_from
+800e631c s32 ring_level
+800e6320 s32 crash_level
+800e6324 s32 road_left_now
+800e6328 s32 road_right_now
+800e6330 CarPower car_powers[8]
+800e6650 s32 power_clock
+800e6658 s32 other_of[4]
+800e667c OtherEngine *others
+800e6680 s32 others_on
+800e6684 s32 other_count
+801f2000 u8 track_room[32768]

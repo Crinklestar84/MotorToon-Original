@@ -1,0 +1,247 @@
+# tank: address, declaration   # try ...; see game/replaced.txt
+tank 8002feb0 u32 chance_next(void)   # try work:400-960
+tank 80030160 s32 direction(s16 first_a, s16 second_a, s16 first_b, s16 second_b)   # try a0:-8000..8000 a1:-8000..8000 a2:-8000..8000 a3:-8000..8000 call:1,2,3,4 work:400-960
+tank 8003326c void view_turn_x(s16 angle)   # try work:400-960
+tank 80033354 void view_turn_y(s16 angle)   # try work:400-960
+tank 80033444 void view_turn_z(s16 angle)   # try work:400-960
+tank 800339c8 void view_reset(void)   # try work:400-960
+tank 80033600 void point_seen(const Vertex *p, s32 *to)   # try work:400-960
+tank 8002af9c void point_turned(s32 *to, const Vertex *p, const Matrix *turn)   # try work:400-960
+tank 8002f130 void actors_begin(void)   # try work:400-960
+tank 8002f170 Actor *list_new(void)   # try work:400-960
+tank 8002f1b8 Actor *actor_add(Actor *list)   # try work:400-960
+tank 8002f228 void actor_remove(Actor *a)   # try work:400-960
+tank 80033230 void packets_begin(u8 *room)   # try work:400-960
+tank 80033244 u32 *packet_room(s32 words)   # try work:400-960
+tank 800335d8 void packet_add(u32 *slot, u32 *packet)   # try work:400-960
+tank 80029514 void map_line_draw(s16 x0, s32 y0, s16 x1, s32 y1)   # try work:400-960
+tank 80029660 void line_draw(s16 x0, s32 y0, s16 x1, s32 y1)   # try work:400-960
+tank 80029af0 void bar_draw(u32 colour, s16 x, s16 y, s16 w, s16 h)   # try work:400-960
+tank 80030fa0 void sprite_near(const s16 *at, const Picture *of, s16 depth, s16 size, s16 colours)   # try work:400-960 a2:16..900 a0:h0-2:-100..700 work:400-960
+tank 8003118c void sprite_standing(const s16 *at, const Picture *of, s16 depth, s16 size, s16 colours)   # try work:400-960 a2:16..900 a0:h0-2:-100..700 work:400-960
+tank 80031398 void sprite_flat(const s16 *at, const Picture *of, s16 half, u32 *slot)   # try work:400-960
+tank 8003155c void sprite_lying(const s16 *at, const Picture *of, u32 *slot)   # try work:400-960
+tank 800316f8 void sprite_plain(const s16 *at, const Picture *of, u32 *slot)   # try work:400-960
+tank 8002b338 void small_text_draw(const char *text, s16 x, s16 y, s16 w, s16 h)   # try work:400-960
+tank 8002b688 void letters_draw(const char *text, const Vertex *at, const s16 *lean)   # try work:400-960
+tank 800326e4 void letters_fly(const char *text, const Vertex *at, const Vertex *turn, s32 time)   # try work:400-960
+tank 800328dc void letter_step(void *state)   # try work:400-960 a0:w20:0..4 work:400-960
+tank 80021c28 void camera_set(s32 which)   # try work:400-960
+tank 80021ea0 void camera_set_level(s32 which)   # try work:400-960
+tank 80022008 void picture_ready(void)   # try loop work:400-960
+tank 800221e4 void picture_lists(void)   # try work:400-960
+tank 800295b4 void limits_field(u32 *slot)   # try work:400-960
+tank 8002960c void limits_none(u32 *slot)   # try work:400-960
+tank 80033d7c void background_set(u8 r, u8 g, u8 b)   # try work:400-960
+tank 800222c8 void picture_end(void)   # try loop work:400-960
+tank 800222a0 void chance_step(void)   # try M80069c44:0..1 work:400-960
+tank 8002926c void map_draw(void)   # try work:400-960
+tank 80029948 void map_square_draw(u32 colour, s16 size)   # try work:400-960
+tank 8002a800 void sky_draw(s32 which)   # try work:400-960 M80069a98:0..2 M80069a28:0..1 m801bc574-801bc578:-2048..2047 m80069c0c:0..1 a0:0..1 M80069ba0:0..14 work:400-960
+tank 800218f8 void lives_draw(void)   # try work:400-960 m80069c0c:0..1 M80069bd0:0..6 M80069bd4:0..6 work:400-960
+tank 800308d0 void actors_draw(Actor *list)   # try work:400-960
+tank 80033ca4 void model_add(Thing *t)   # try work:400-960
+tank 80021044 s32 tank_main(void)   # try loop work:400-960
+tank 80021370 void timer_stop(void)   # try loop work:400-960
+tank 800213cc void game_leave(const char *program)   # try loop work:400-960
+tank 80022100 void pads_read(void)   # try loop work:400-960
+tank 80022e7c void files_load_all(void)   # try loop work:400-960
+tank 80026840 s16 sounds_load(const u8 *head, const u8 *samples)   # try loop work:400-960
+tank 800268d8 void file_get(void *to, const char *name)   # try loop work:400-960
+tank 8002fdb8 s32 file_load(const char *name, void *to)   # try loop work:400-960
+tank 800330b8 void file_load_to(void *to, const char *name)   # try loop work:400-960
+tank 800330e0 void image_file_send(const ImageFile *f)   # try loop work:400-960
+tank 80033924 void graphics_start(void)   # try loop work:400-960
+tank 80033ce8 void model_make(u32 *file, Thing *t)   # try work:400-960
+tank 80033098 void pads_start(void)   # try loop work:400-960
+tank 80030534 void bytes_copy(void *to, const void *from, s32 count)   # try work:400-960
+tank 80030564 void disc_sound_start(void)   # try loop work:400-960
+tank 800305e8 void music_stop(void)   # try loop work:400-960
+tank 80030620 void music_play(const Music *m)   # try loop work:400-960
+tank 80030788 void music_again(void)   # try loop work:400-960
+tank 80030800 void music_data(s32 how)   # try loop work:400-960
+tank 8002f2dc void choices_begin(void)   # try loop work:400-960
+tank 800214ac void play_begin(void)   # try loop work:400-960
+tank 8002155c void play_step(void)   # try loop work:400-960
+tank 80030100 void view_begin(void)   # try work:400-960
+tank 80023388 void view_step(void)   # try loop work:400-960
+tank 800226f4 void test_begin(void)   # try work:400-960
+tank 8002271c void test_step(void)   # try loop work:400-960
+tank 80023598 void result_begin(void)   # try loop work:400-960
+tank 80023730 void result_step(void)   # try loop work:400-960
+tank 80023994 void stage_begin(void)   # try M80069c44:0..1 M80069b7c:0..1 M80069ba0:0..14 work:400-960
+tank 80023b6c void stage_step(void)   # try loop work:400-960
+tank 80024018 void over_begin(void)   # try loop work:400-960
+tank 80024094 void over_step(void)   # try loop work:400-960
+tank 800242bc void choose_begin(void)   # try work:400-960
+tank 8002433c void choose_step(void)   # try loop work:400-960
+tank 80024a28 void edit_begin(void)   # try loop work:400-960
+tank 80024b90 void edit_step(void)   # try loop work:400-960
+tank 80024d20 void card_begin(void)   # try loop work:400-960
+tank 80024de8 void card_step(void)   # try loop work:400-960
+tank 80025074 void fields_save(s32 which)   # try loop work:400-960
+tank 80025210 void fields_load(s32 which)   # try loop work:400-960
+tank 80025358 void menu_begin(void)   # try loop work:400-960
+tank 800253a8 void menu_step(void)   # try loop work:400-960
+tank 800259f8 void title_begin(void)   # try work:400-960
+tank 80025a68 void title_step(void)   # try loop work:400-960
+tank 80025e5c void wait_begin(void)   # try work:400-960
+tank 80025f18 void wait_step(void)   # try loop work:400-960
+tank 80026194 void quit_begin(void)   # try work:400-960
+tank 800261d4 void quit_step(void)   # try loop work:400-960
+tank 80026464 void controls_begin(void)   # try loop work:400-960
+tank 800264f4 void controls_step(void)   # try loop work:400-960
+tank 80026830 void nothing_begin(void)   # try work:400-960
+tank 80026838 void nothing_step(void)   # try work:400-960
+tank 8002696c void link_error_begin(void)   # try loop work:400-960
+tank 80026a08 void link_error_step(void)   # try loop work:400-960
+tank 80022e3c void mark_draw(s16 x, s16 y)   # try work:400-960
+tank 800317f0 Actor *actor_new(const Kind *kind, Actor *list)   # try work:400-960
+tank 80031a84 Actor *actor_new_at(const Vertex *at, const Kind *kind, Actor *list)   # try work:400-960
+tank 800319e4 void film_step(Actor *a)   # try work:400-960
+tank 80030850 s16 actors_step(Actor *list)   # try m80069c0c:0..1 M800699b0:0..2 m80069b40-80069b42:-32768..32767 m80069b88-80069b8a:-32768..32767 work:400-960
+tank 8002f868 void lists_meet(Actor *ones, Actor *others)   # try work:400-960
+tank 8002fb4c s32 actor_near(const Actor *from, Actor *a, s32 margin)   # try work:400-960
+tank 8002fef8 void field_build(void)   # try loop work:400-960
+tank 8002f500 void field_clear(void)   # try m80069c0c:0..1 M80069b7c:0..1 work:400-960
+tank 8002b834 void computer_plan(s32 second, Actor *a)   # try M80069ba0:0..14 m80069b98:0..3 a0:0..1 a1:h50-54:-8200..8200 a1:h106-106:0..4095 work:400-960
+tank 8002bb94 void tank_step(Actor *a)   # try work:400-960
+tank 8002bf24 void tank_drive(Actor *a)   # try work:400-960
+tank 8002c370 void push_out(Actor *a, const Actor *wall, s32 from, s32 margin)   # try work:400-960
+tank 8002c62c void tank_fire(Actor *a)   # try work:400-960
+tank 8002cd30 void tank_after(Actor *a)   # try m80069c0c:0..1 m80069b40-80069b42:-32768..32767 m80069b88-80069b8a:-32768..32767 a0:h50-54:-8200..8200 work:400-960
+tank 8002d59c s32 bounce(const Actor *a, const Actor *wall, s32 *side_)   # try work:400-960
+tank 8002d728 void shot_step(Actor *a)   # try work:400-960
+tank 8002db20 void fast_shot_step(Actor *a)   # try work:400-960
+tank 8002de34 void bang_step(Actor *a)   # try work:400-960
+tank 8002df80 void high_shot_step(Actor *a)   # try work:400-960
+tank 8002e7cc void missile_step(Actor *a)   # try work:400-960
+tank 8002ece4 void mine_step(Actor *a)   # try work:400-960
+tank 8002f040 void shadow_draw(const Actor *a, s16 model)   # try work:400-960
+tank 80031ae4 void still_step(Actor *a)   # try work:400-960
+tank 80031aec void prize_step(Actor *a)   # try work:400-960
+tank 80031d74 void text_step(Actor *a)   # try work:400-960
+tank 80031dcc void drift_step(Actor *a)   # try work:400-960
+tank 80031de0 void turn_step(Actor *a)   # try work:400-960
+tank 80031df8 void tumble_step(Actor *a)   # try work:400-960
+tank 80031e64 void star_step(Actor *a)   # try work:400-960
+tank 80031f2c void breakable_step(Actor *a)   # try work:400-960
+tank 80032064 void building_step(Actor *a)   # try work:400-960
+tank 8003221c void edit_mark_step(Actor *a)   # try work:400-960
+tank 80032b2c void parts_fly(const Actor *a)   # try work:400-960
+tank 80032c98 void part_step(Actor *a)   # try work:400-960
+tank 800336e8 s32 card_answer(void)   # try loop work:400-960
+tank 8003376c void card_answers_drop(void)   # try work:400-960
+tank 800337c4 void card_ends_drop(void)   # try work:400-960
+tank 8003381c s32 card_end(void)   # try loop work:400-960
+tank 800338a0 s32 card_list(const char *name, CardFile *to)   # try loop work:400-960
+tank 800213a4 void main_program_run(void)   # try loop work:400-960
+tank 80027f5c void link_greet(const char *word)   # try loop work:400-960
+tank 80028050 void link_received(void)   # try loop work:400-960
+tank 800281b4 void link_failed(void)   # try loop work:400-960
+tank 800281e8 void link_start(const char *name)   # try loop work:400-960
+tank 80028350 void link_stop(void)   # try loop work:400-960
+tank 800284cc void link_step(void)   # try loop work:400-960
+tank 8002889c s32 link_state(void)   # try work:400-960
+tank 800288b4 s32 link_say(const char *word)   # try loop work:400-960
+tank 800289e0 s32 link_hear(u8 *word)   # try loop work:400-960
+tank 80028bb4 void link_send(u32 v)   # try loop work:400-960
+tank 80028c18 u32 link_receive(void)   # try loop work:400-960
+tank 80028f04 s32 link_draw_lots(void)   # try loop work:400-960
+tank 80027e8c void link_write(u8 who_for, const u8 *word)   # try loop work:400-960
+- tank 80033db4 s32 event_close(s32 event)
+- tank 80033dc4 void interrupts_off(void)
+- tank 80034074 void interrupts_on(void)
+- tank 8004b978 void interrupts_start(void)
+- tank 8004ba6c void interrupts_stop(void)
+- tank 80034044 s32 event_open(u32 of, u32 what, u32 how, void *f)
+- tank 80033e24 s32 event_on(s32 event)
+- tank 80033fe4 s32 event_off(s32 event)
+- tank 80034064 s32 event_test(s32 event)
+- tank 8004c834 void program_begin(void)
+- tank 80033fc4 void system_get(s32 *events, s32 *tasks, s32 *stack)
+- tank 80033fd4 void system_set(s32 events, s32 tasks, s32 stack)
+- tank 80034014 void program_go(const char *name, s32 count, const char **words)
+- tank 80033ee4 s32 ticks_low(u32 timer)
+- tank 80034084 s32 file_open(const char *name, u32 how)
+- tank 80034054 s32 file_read(s32 file, void *to, s32 size)
+- tank 80033df4 s32 file_write(s32 file, const void *data, s32 size)
+- tank 80033de4 s32 file_close(s32 file)
+- tank 80034094 void *file_first(const char *name, void *to)
+- tank 80034034 void *file_next(void *to)
+- tank 80033e34 s32 card_format(const char *name)
+- tank 80034114 s32 card_info(s32 slot)
+- tank 80034104 s32 card_load(s32 slot)
+- tank 80034124 s32 card_clear(s32 slot)
+- tank 80027a98 s32 serial_do(s32 what, s32 a, s32 b)
+- tank 80027688 void serial_add(void)
+- tank 800276b8 void serial_remove(void)
+- tank 800340f4 s32 random_number(void)
+- tank 800340c4 char *text_add(char *to, const char *more)
+- tank 800340e4 char *text_copy(char *to, const char *from)
+- tank 800340d4 s32 text_length(const char *t)
+- tank 8003483c void image_send(const Box *to, const void *data)
+- tank 800347a8 void area_clear(const Box *area, s32 r, s32 g, s32 b)
+- tank 80034614 s32 chip_wait(s32 how)
+- tank 80034174 s32 chip_reset(s32 how)
+- tank 80034578 void display_mask(s32 shown)
+- tank 8004c5a8 s32 frame_wait(s32 how)
+- tank 800388d0 s32 lines_passed(void)
+- tank 8003a4b0 void lines_restart(void)
+- tank 80037640 s32 messages_open(s32 x, s32 y, s32 w, s32 h, s32 clear, s32 most)
+- tank 8003898c void model_ready(u32 *model)
+- tank 80038e64 void model_link(const u32 *model, Thing *t, s32 which)
+- tank 80038a04 void frame_start(Frame *above, Frame *f)
+- tank 8003905c void model_draw(Thing *t, Order *o, s32 shift, void *work)
+- tank 80038dec void models_start(void)
+- tank 8003a46c void models_near(s32 depth)
+- tank 80043e10 void geometry_start(void)
+- tank 8003de80 void matrix_push(void)
+- tank 8003df20 void matrix_pop(void)
+- tank 80045bf4 void matrix_turn(const Vertex *turn, Matrix *to)
+- tank 80041e18 void lights_colours(const Matrix *m)
+- tank 8003f334 void light_back(s32 r, s32 g, s32 b)
+- tank 8003f354 void fog_colour(s32 r, s32 g, s32 b)
+- tank 80048080 void fog_near(s32 near, s32 screen)
+- tank 800440d0 void fog_far(s32 far_, s32 screen)
+- tank 8004726c s32 sine(s32 angle)
+- tank 80047348 s32 cosine(s32 angle)
+- tank 800382a4 void screens_start(s32 w, s32 h, s32 interlaced, s32 dither, s32 colours_24)
+- tank 80038fbc void screens_at(s32 x0, s32 y0, s32 x1, s32 y1)
+- tank 8003a798 void screens_limits(const Box *b)
+- tank 80038248 void screen_shown_make(ScreenShown *s, s32 x, s32 y, s32 w, s32 h)
+- tank 80038188 void screen_drawn_make(ScreenDrawn *s, s32 x, s32 y, s32 w, s32 h)
+- tank 8003a578 s32 screen_drawn(void)
+- tank 8003a6a4 void screen_swap(void)
+- tank 8003a520 void order_clear_from(s32 from, s32 depth, Order *o)
+- tank 8003a48c void order_draw(Order *o)
+- tank 8003a47c void packet_room_set(void *at)
+- tank 8004ac00 void disc_start(void)
+- tank 80034004 void disc_stop(void)
+- tank 80048290 void disc_messages(s32 how)
+- tank 80048318 s32 disc_answer_wait(s32 how, u8 *answer)
+- tank 8004ad08 void *disc_file_find(DiscFile *f, const char *name)
+- tank 800483a0 s32 disc_order(s32 what, const void *with, u8 *answer)
+- tank 80048624 s32 disc_ask(s32 what, const void *with, u8 *answer)
+- tank 80048824 s32 disc_read(s32 sectors, void *to, s32 how)
+- tank 80048804 s32 disc_read_wait(s32 how, u8 *answer)
+- tank 8004879c void disc_get(void *to, s32 words)
+- tank 80048370 void disc_when_ready(void *f)
+- tank 8004b754 s32 disc_contents(s32 which, u8 *table)
+- tank 8004c0dc void pad_start(s32 how)
+- tank 8004c12c u32 pad_read(s32 which)
+- tank 8004c15c void pad_stop(void)
+- tank 80051d6c void sounds_start(void)
+- tank 800523dc void sounds_finish(void)
+- tank 8005255c void sounds_rate(s32 how)
+- tank 80051f8c void sounds_echo_kind(s32 how)
+- tank 800523bc void sounds_go(void)
+- tank 80052728 s16 bank_open(const u8 *head, s16 bank)
+- tank 80052c5c s16 bank_send(const u8 *samples, s16 bank)
+- tank 80052e8c s16 bank_sent(s16 how)
+- tank 80050ea0 void voice_play(s16 voice, s16 bank, s16 program, s16 tone, s16 note, s16 fine, s16 left, s16 right)
+- tank 80051294 void voice_stop(s16 voice)
+- tank 80052c0c void volume_main(s16 left, s16 right)
+- tank 80052d2c void volume_disc(s8 from, s16 left, s16 right)
+- tank 8005627c void disc_sound(s8 from, s8 what, s8 on)
+- tank 80034024 void pad_change_clear(s32 on)

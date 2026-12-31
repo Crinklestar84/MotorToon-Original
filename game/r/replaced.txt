@@ -1,0 +1,20 @@
+# Grand Prix R (R.EXE): what differs from the main program's list. See tools/second.py
+r 800244f8 void cars_unbend(void)
+# voices_kinds_set: the original adds its flags to a variable it never set, so that other settings of all voices are filled with what was on the stack
+loop voices_kinds_set voice_new player_new sound_player_ready
+r 800465b4 void car_motion_wheels(Car *car)
+r 80010858 void screens_clear(void)
+r 80010da4 void car_images_load(void)
+r 80010c78 void car_models_prepare(u8 *at)
+r 80012014 void brake_light_set(s32 colours, s32 on)
+r 80012074 void brake_lights_off(void)
+r 8004a490 void letters_8(s32 x, s32 y, u32 colour, const char *t)
+r 8004a5c4 void letters_12(s32 x, s32 y, u32 colour, const char *t)
+r 80020440 void triangle_draw(u32 a, u32 b, u32 c, u32 colour, s32 is_clear)
+# the code that comes with the track: r
+eng_r 801f2090 void grand_prix_r_open(TrackHooks *to)
+eng_r 801f2000 void grand_prix_r_start(void)
+eng_r 801f2024 void grand_prix_r_step(void)
+eng_r 801f2048 void grand_prix_r_part(s32 part)
+eng_r 801f2050 void grand_prix_r_draw(void)
+eng_r 801f2058 s32 grand_prix_r_echo(s32 distance)

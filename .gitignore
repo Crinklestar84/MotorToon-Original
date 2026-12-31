@@ -1,0 +1,27 @@
+# Never commit anything derived from the game disc
+/gen/
+/work/
+/build/
+/ext/
+*.bin
+*.cue
+*.exe
+*.mcd
+__pycache__/
+/play/
+/build_check/
+*.wav
+/gen_check/
+/build32/
+/gen_check_r/
+/build32_r/
+/gen_check_tank/
+/build32_tank/
+/gen_check_sub/
+/build32_sub/
+build_clean*/
+build32*/
+gen_check*/
+/play_clean/
+/dist/
+/disc/

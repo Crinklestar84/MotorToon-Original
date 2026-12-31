@@ -1,0 +1,13 @@
+# variables that only Grand Prix R has, or that lie elsewhere there. See tools/second.py
+800df8dc u32 sound_steps_asked
+80087d60 Body *wheel_body
+800827ec const u16 brake_palettes[4][16]
+not storm_time storm_owner quake_time quake_owner
+800dc464 const u32 *wallpaper_files[1]
+80085af0 MenuItem main_items[9]
+80085b84 MenuItem vehicle_items[4]
+8008572c Menu time_menu
+80087e40 char speed_digits[4]
+800deb70 Message message
+800deba0 char panel_text[3][16]
+801f2000 u8 track_room[32768]

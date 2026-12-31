@@ -1,0 +1,50 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "setup.h"
+I_APP ICON "app.ico"
+1 24 "setup.manifest"
+R_GAME RCDATA "MotorToon.exe"
+R_SDL RCDATA "SDL3.dll"
+R_LICENSE RCDATA "LICENSE.txt"
+D_MAIN DIALOGEX 0, 0, 330, 246
+STYLE DS_SHELLFONT | DS_CENTER | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_POPUP
+CAPTION "Motor Toon Grand Prix Setup"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Install Motor Toon Grand Prix", C_TITLE, 12, 8, 300, 16
+    GROUPBOX "Where is your own copy of the game?", -1, 10, 28, 310, 96
+    AUTORADIOBUTTON "A &backup on this computer (.cue or .bin)", C_IMAGE, 18, 41, 290, 10, WS_GROUP | WS_TABSTOP
+    EDITTEXT C_PATH, 30, 53, 222, 13, ES_AUTOHSCROLL
+    PUSHBUTTON "B&rowse...", C_PATHB, 256, 52, 56, 15
+    AUTORADIOBUTTON "The original &CD in a drive", C_DRIVE, 18, 74, 110, 10
+    LTEXT "", C_DRIVET, 132, 75, 120, 10
+    PUSHBUTTON "&Look again", C_AGAIN, 256, 71, 56, 15
+    AUTORADIOBUTTON "The copy that is &already installed", C_KEEP, 18, 90, 290, 10
+    AUTOCHECKBOX "Copy the &disc into the game folder (540 MB), so the CD or backup is not needed to play", C_COPY, 18, 107, 296, 10, WS_GROUP | WS_TABSTOP
+    LTEXT "&Install in:", -1, 12, 132, 60, 10
+    EDITTEXT C_DIR, 12, 143, 240, 13, ES_AUTOHSCROLL
+    PUSHBUTTON "Br&owse...", C_DIRB, 256, 142, 56, 15
+    AUTOCHECKBOX "Put a &shortcut on the desktop", C_DESK, 12, 163, 200, 10
+    CONTROL "", C_BAR, PROGRESS_CLASS, 0, 12, 180, 306, 9
+    LTEXT "", C_STATUS, 12, 193, 306, 27
+    DEFPUSHBUTTON "Install", IDOK, 200, 224, 56, 15
+    PUSHBUTTON "Cancel", IDCANCEL, 262, 224, 56, 15
+END
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Motor Toon Grand Prix Setup"
+            VALUE "ProductName", "Motor Toon Grand Prix (fan-made PC port)"
+            VALUE "FileVersion", "1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

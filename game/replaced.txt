@@ -1,0 +1,1253 @@
+# finished functions: program address declaration   (lines with - are still old code, called from clean C)
+main 800195e8 s32 wrap_angle(s32 a)   # try a0:-20000..20000
+main 80015bec s32 line_x_at(s32 x0, s32 y0, s32 x1, s32 y1, s32 y)   # try a0:-9000..9000 a1:-300..300 a2:-9000..9000 a3:-300..300 a4:-300..300
+main 8003d088 void contact_expire(Wheel *w)   # try a0:h4-4:-1..1 a0:w0-0:0..63
+main 8003d11c void contact_side(const Wheel *w, s32 *first, s32 *second, s32 *third)   # try a0:h4-4:-1..1 a0:w0-0:0..79
+main 8002bf64 void set_shade(u32 colour)   # try a0:0..-1
+main 80027280 s32 mode_below_3(void)
+main 80053ad0 s32 cross_product(const Point *a, const Point *b, const Point *c)   # try a0:w0-4:0..-1 a1:w0-4:0..-1 a2:w0-4:0..-1 a0:w0-4:-5000..5000 a1:w0-4:-5000..5000 a2:w0-4:-5000..5000
+main 80053f70 void ot_link(u32 *slot, u32 *packet)
+main 80053f50 u32 *packet_alloc(s32 words)
+main 80050250 void *mem_fill(void *to, s32 value, s32 size)   # try a1:0..255 a2:-2..80
+main 80021d20 s32 is_rough(s32 kind)   # try a0:0..40
+main 80011220 u32 random16(void)
+main 80015a44 void extent_clear(Extent *e)
+main 800257f0 Node *pool_take(void)   # try M800e2e74:0..0
+main 80025858 void pool_release(Node *n)   # try M800e2e74:0..0
+main 8005c8c4 const PadType *pad_type(s32 port, u8 **data)   # try a0:0..3 m800e61c0-800e61c1:0..1 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x8000..0x8000 m800e61c2-800e61c3:0..1 a0:0..0
+main 8005cd50 s32 fixed_div(s32 a, s32 b)   # try a0:0..-1 a1:1..5000 a1:-6000..-2 a0:-2000000..2000000 a1:20000..300000000 a0:-600000..600000 a1:-1..-1 a1:1..90000
+main 8005ce80 s32 arctan2(s32 y, s32 x)   # try a0:-900000..900000 a1:-900000..900000
+main 80019460 void rotation_axes(s32 *right, s32 *forward, s32 *up, s32 roll, s32 pitch, s32 yaw)   # try a3:-9000..9000 a4:-9000..9000 a5:-9000..9000
+main 800535b0 void edge_cross(s32 ya, s32 yb, s32 xa, s32 xb, s32 ca, s32 cb)   # try a0:-300..300 a1:-300..300 a0:-4..4 a1:-4..4 a2:~500 a3:~500 a4:~99 a5:~99
+main 80051f70 void draw_picture(s32 x, s32 y, const Picture *pic, u32 colour)   # try a0:-50..400 a1:-50..300 a2:h8-10:1..600 a2:h4-6:0..1023 a2:h2-2:0..383
+main 80017e2c s32 find_floor(s32 x, s32 z, s32 y, s32 *kind, s32 *bridge)   # try a0:~900 a1:~900 a2:~3000 work:0-24
+main 800183dc void contact_update(Car *car, Wheel *w, s32 body_y, s32 ground, s32 y)   # try a1:w0-0:0..63 a1:h4-4:-1..1 a2:~9000 a3:~900 a4:~9000
+main 8004b1f0 s32 suspension_force(Car *car, Wheel *w, s32 y)   # try a2:~90000 M80089c84:-90000..90000 a1:w16-16:-90000..90000
+main 8001819c void place_wheels(Car *car, s32 angle)   # try a1:0..-1 a0:w28-28:-9000..9000
+main 8005cd00 s32 fixed_mul(s32 a, s32 b)   # try a0:0..-1 a1:0..-1 a0:~5000
+main 800156f0 s32 ground_query(s32 x, s32 z, s32 y, s32 *kind)   # try a0:~2000 a1:~2000 a2:~3000 a0:-70000..70000 a1:-70000..70000 work:0-24
+main 80015c70 void extent_of(Extent *e, const Point *p, s32 count)   # try a1:w0-31:-65536..65535 a1:w0-31:-65536..65535 a1:w0-31:-69000..69000 a2:3..4
+main 80016ed0 void quad_sample(s32 x, s32 z, s32 *value, s32 *across, const s32 *xs, const s32 *zs, const s32 *values, const s32 *across_range)   # try a0:~700 a1:~700
+main 8001c408 s32 lap_update(Car *car, s32 keep_laps)   # try a0:h14-14:-1280..1535 a0:h14-14:256..1023 a0:h22-22:0..1 a0:w236-240:0..300000 a0:w16-16:0..190000000 a0:h12-12:0..511 a1:0..1 a0:h0-0:0..1 a0:h0-0:256..257 a0:h14-14:768..1535 a0:w236-240:0..300000 a0:w240-240:300000..400000 a0:w236-240:0..90000 a0:w236-240:0..30000 a0:w236-236:0..2000 a1:0..0 M800dd738:179998000..179999999 a0:w16-16:179998000..179999999 M800dd27c:3..4 M800dd214:3..5
+main 80016bd0 void spring_step(const SpringType *t, Spring *s, s32 force)   # try a1:w0-4:-9000..9000 a2:~9000
+main 800166e0 s32 turn_toward(s32 from, s32 to, s32 amount)   # try a0:-4096..4096 a1:-4096..4096 a2:0..4096
+main 80019628 s32 angle_difference(s32 a, s32 b)   # try a0:-9000..9000 a1:-9000..9000
+main 80016ce0 s32 engine_force(Car *car, s32 throttle)   # try a1:0..4096 a0:h460-460:0..1
+main 80016d84 s32 wheel_force(Car *car, s32 throttle)   # try a1:0..4096 a0:h460-460:0..1
+main 80016e04 void gear_choose(Car *car)   # try a0:w152-152:-9000..90000 a0:h200-200:0..6
+main 80017f90 void tilt_wheels(Car *car)   # try a0:w116-116:-3000..3000 a0:w128-128:-3000..3000
+main 80018084 void tilt_body(Car *car)
+main 800182fc void wheels_by_heading(Car *car)
+main 80018320 void wheels_by_drift(Car *car)
+main 80018358 void wheel_ground(Car *car, Wheel *w, s32 y, s32 *ground, s32 *bridge)   # try a2:~3000 work:0-24
+main 800184f8 s32 car_on_ground(Car *car, s32 body_y)   # try a0:w92-92:-90000..90000 a0:w168-168:-20000..20000 a0:h454-454:0..1 work:0-24
+main 8001b1e4 void car_move(Car *car, s32 heading)   # try a1:-4096..4096 a0:w104-104:-4096..4096 a0:h22-22:0..511
+main 80017d60 s32 floor_below(s32 x, s32 z, s32 y, s32 *kind)   # try a0:~2000 a1:~2000 a2:~3000 a3:0..0 work:0-24
+main 80019710 s32 road_height(s32 x, s32 z)   # try a0:~3000 a1:~3000 work:0-24
+main 80016044 void extent_clip(Extent *e)   # try a0:h4-67:-32768..32767 a0:h0-0:0..31 a0:h2-2:0..31
+main 80015a98 void extent_merge(Extent *to, const Extent *e)   # try a0:h4-67:-32768..32767 a1:h4-67:-32768..32767 a0:h0-0:0..31 a0:h2-2:0..31 a1:h0-0:0..31 a1:h2-2:0..31
+main 800160e0 void view_add_3(Extent *to, s32 a, s32 b, s32 c)   # try a1:0..8 a2:0..8 a3:0..8
+main 800161d4 void view_add_4(Extent *to, s32 a, s32 b, s32 c, s32 d)   # try a1:0..8 a2:0..8 a3:0..8 a4:0..8
+main 80016300 void view_update(const View *v)   # try a0:w0-4:-60000..60000 a0:w12-20:0..4095
+main 80016644 s32 in_view(s32 x, s32 z)   # try a0:-65536..65535 a1:-65536..65535
+main 80017380 s32 path_find(const TrackPath *path, s32 from, s32 x, s32 z, s32 *value, s32 *distance)   # try a1:0..10 a2:~900 a3:~900 work:0-56
+main 800179d8 s32 path_direction(const TrackPath *path, s32 unused, s32 at, s32 *angle, s32 *bend)   # try a2:~90000
+main 800189b4 s32 car_try_step(Car *car)   # try work:0-24
+main 800191e4 void car_step(Car *car)   # try a0:h454-454:0..1 a0:w28-28:2000..5000 a0:w68-68:-3000..3000 work:0-24
+main 8001a0f0 void car_follow_guides(Car *car, s32 set_target)   # try a0:w236-236:0..300000 a0:h278-278:0..12 a1:0..1 a0:h10-10:0..511 a0:w268-272:1..90000
+main 8001acac void car_lean(Car *car)   # try a0:h4-4:0..5 a0:h440-440:0..1 a0:h22-22:0..511 M8008905c:0..1 a0:w384-404:-9000..9000
+main 8001af5c void car_show(Car *car)   # try a0:h4-4:0..5 a0:w56-56:-4096..4096 a0:w104-104:-4096..4096
+main 8001b0c8 void car_drive(Car *car)   # try a0:h22-22:0..511 work:0-24
+main 8001bdf0 void time_text(char *to, s32 t)   # try a1:-3..6000000
+main 80050480 char *text_copy(char *to, const char *from)
+main 8001d930 s32 curve_at(const Curve *c, s32 at)   # try a1:~3000
+main 8005d0e0 s32 square_root_whole(s32 a)   # try a0:-2..400000
+main 8005d060 s32 square_root(s32 a)   # try a0:-2..9000000
+main 80019d3c void guide_choose(Car *car)   # try a0:h278-278:0..12 a0:w256-256:1000..5000
+main 8001a2cc void car_forces(Car *car, s32 set_target)   # try a0:h22-22:0..511 a0:h448-448:0..30 a0:h450-450:0..300 a0:h458-458:0..2 a0:w408-408:3072..4096 a0:w156-156:-9000..9000 a0:h10-10:0..4
+main 80018d4c void car_bounce(Car *car, s32 wheels)   # try a1:0..15 a0:w104-104:0..4095 a0:w160-164:-90000..90000 work:0-24
+main 8003e9b0 void car_slide_show(Car *car)   # try a0:w408-408:3072..4096 a0:h416-416:0..767
+main 8003f0bc s32 car_trick(Car *car)   # try a0:h418-418:0..3
+main 8004b2f0 void body_springs(Car *car)   # try a0:w92-92:~3000 a0:w168-168:~9000 a0:h22-22:0..511 a0:w428-432:~300
+main 800418ec s32 guide_ahead(const Car *car)   # try a0:w248-248:-90000..300000
+main 800419cc void car_stuck(Car *car, s32 how)   # try a1:0..5 work:0-64
+main 80016b48 void corner_clear(Corner *c)
+main 800176c8 s32 path_point(const TrackPath *path, s32 side, s32 at, s32 *x, s32 *z, s32 *angle)   # try a1:-9000..9000 a2:~90000
+main 80019804 s32 ground_slope(s32 *height, s32 *nose, s32 *bank, s32 x, s32 z, s32 heading)   # try a3:~900 a4:~900 a5:0..4095 work:0-168
+main 80019a94 s32 start_height(void)   # try work:0-168
+main 80019b28 void guides_prepare(void)   # try work:0-168
+main 80019f68 s32 guides_split(void)   # try call:-
+main 80019f98 s32 guide_other_path(s32 path)   # try call:0 a0:0..3
+main 80019fc8 void guide_find(Car *car)   # try a0:w236-236:-90000..300000
+main 8001b318 void car_push_along(Car *car, s32 direction)   # try call:0x800dc210,0 a0:w232-232:-9..9 a1:0..4095
+main 8001b484 void car_guided(Car *car)   # try a0:h8-8:0..3 a0:h20-20:0..2047 a0:h22-22:0..511 a0:w44-44:~400 a0:w104-104:~500 a0:w428-432:-300..300 a0:h202-202:0..30 a0:w32-32:0..9 work:0-168
+main 8001bb40 void physics_setup(void)
+main 8001bf50 s32 time_text_signed(char *to, s32 t)   # try call:0x800e2ed8,0 a1:~900000
+main 8001bfb4 void times_clear(void)
+main 8001c124 s32 lap_is_best(s32 car, s32 lap)   # try call:0,0 a1:0..4 a0:0..1 M800dd734:0..60000 M800dd730:0..60000 M800dd48c:0..4000000 M800dd494:0..9000000 M800dd48c:179999999..179999999
+main 8001c234 s32 single_lap_is_best(s32 car, s32 lap)   # try call:0,0 a1:0..9 a0:0..1 M800dd734:-1..60000 M800dd730:0..60000 M800dd708:0..4000000 M800dd70c:0..4000000 M800dd718:179999999..179999999
+main 8001c2f8 s32 race_is_best(s32 car)   # try call:0 a0:0..1 M800dd214:1..5 M800dd46c:-1..60000 M800dd49c:0..4000000 M800dd4a4:0..4000000
+main 8001ca74 void cars_locate(s32 keep_laps)   # try a0:0..1 work:0-56
+main 8001cc68 void order_sort(s32 lap, s32 split)   # try call:0,0 a0:0..4 a1:0..1 M80089064:1..8 M800dd790:0..900 M800dd794:0..900 M800dd798:0..900 M800dd79c:0..900 M800dd7a0:0..900 M800dd7a4:0..900
+main 8001cd40 void order_update(s32 lap, s32 split)   # try call:0,0 a0:0..4 a1:0..1 M80089064:1..8 M800dd488:-30..900000 M800dd4b0:-30..900000 M800dd4d8:-30..900000 M800dd500:-30..900000
+main 8001ce14 void gap_to_record(s32 car, s32 lap, s32 split)   # try call:0,0,0 a0:0..2 a1:0..4 a2:0..1 M800dd488:0..9000000 M800dd460:0..300000 M800dd488:179999999..179999999
+main 8001ceb0 void gap_to_leader(s32 car, s32 lap, s32 split)   # try call:0,0,0 a0:0..2 a1:0..4 a2:0..1 M800dd488:0..9000000 M800dd790:0..9000000 m800dd740-800dd78e:0..515 M80089064:2..2
+main 8001cfc4 void gap_to_rival(s32 car, s32 lap, s32 split)   # try call:0,0,0 a0:0..1 a1:0..2 a2:0..1 M800dd5c8:0..9000000 M800dd668:-1..9000000 M800dd5cc:179999999..179999999 M800dd66c:0..9000
+main 8001d0ec void race_step(void)   # try call:- M800dd27c:4..4 M8008906c:1..1 M80089070:2..5 M800dd7b0:0..6 M800dd7b4:0..6 M800dd7b8:-1..1 M800dd214:1..4 M800dc300:0..3000000 M800dc4dc:0..3000000 M800dc21c:16777216..67108863 M800dc3f8:16777216..67108863 M800dd7c4:0..2 work:0-56
+main 800272b0 s32 mode_from_4(void)
+main 80027298 s32 mode_is_3(void)
+main 800272c8 s32 is_replay(void)
+main 80028880 void message_show(s32 time, s32 x, s32 y, s32 unk, u32 colour, const char *text)   # try call:90,160,64,0,255,0x80084454 a0:0..99
+main 8002948c void message_gap(s32 t)   # try call:0 a0:~99999 M800e2e80:0..3
+main 80029508 void message_leader(void)   # try call:- M800e2e80:0..3
+main 800295a4 void message_your_point(void)   # try call:- M800e2e80:0..3
+main 800295f0 void message_rival_point(void)   # try call:- M800e2e80:0..3
+main 80029640 void message_your_match(void)   # try call:- M800e2e80:0..3
+main 8002968c void message_rival_match(void)   # try call:- M800e2e80:0..3
+main 800296dc void message_deuce(void)   # try call:- M800e2e80:0..3
+main 8002972c void message_advantage(void)   # try call:- M800e2e80:0..3
+main 80029778 void message_behind(void)   # try call:- M800e2e80:0..3
+main 800297c8 void message_sudden_death(void)   # try call:- M800e2e80:0..3
+main 8003cca0 void car_dash(Car *car)   # try call:0x800dc210
+main 800417a8 void car_put_back(Car *car, s32 guide)   # try call:0x800dc210,0 a1:0..12
+main 800419a0 void car_rescue(Car *car)   # try call:0x800dc210
+main 8003c540 void storms_clear(void)
+main 8003c568 void storms_step(void)   # try call:- M8008cff0:-1..2 M8008cff8:-1..63 M8008cffc:-1..3 M8008cff0:0..0 M8008cff8:61..61
+main 8003c4f0 s32 storm_start(s32 car)   # try call:0 M8008cff0:0..1
+main 8003c524 s32 quake_start(s32 car)   # try call:0
+main 8003c660 void catch_up(Car *ahead, Car *car)   # try a1:0x800dc210..0x800dc210 M80089068:0..2 M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648
+main 8003c840 void controls_read(Car *car, const Buttons *b, Controls *out)   # try a1:h0-6:0..65535 a1:h0-0:0..511 a0:w184-184:0..4096 a0:h416-416:0..767 a0:h12-12:0..261 a0:w152-152:0..3 a0:h468-472:0..513
+main 8003cbe4 void controls_use(Car *car)   # try a0:h450-450:0..9
+main 8003cc30 void coin_take(Car *car)   # try call:0x800dc210 a0:h438-438:0..65535 a0:h438-438:25000..25600
+main 8003cce0 void car_start_guides(Car *car)   # try a0:h8-8:0..1 a0:w104-104:0..4095
+main 8003cd68 s32 jump_speed(const Car *car, s32 height)   # try call:0x800dc210,20000 a1:0..90000
+main 8003cdfc void car_jump(Car *car)   # try call:0x800dc210 a0:w168-168:-9000..9000 a0:w176-176:-900..900
+main 8003cea8 void car_blow_up(Car *car, s32 time, s32 side, s32 front, s32 height)   # try call:0x800dc210,60,0,0,20000 a0:h22-22:0..511 a2:-1..1 a3:-1..1 a0:w168-168:-9000..9000 a0:w152-156:-90000..90000 a4:0..40000
+main 8003d038 void car_spin(Car *car, s32 time)   # try call:0x800dc210,60 a0:h0-0:0..511
+main 8003d0c0 void contacts_expire(Car *car)
+main 8003d188 void contacts_use(Car *car)   # try a0:w288-288:0..99 a0:w312-312:0..99 a0:h436-436:0..257 a0:h438-438:0..257 a0:w104-104:0..4095
+main 8003d3ac s32 item_reel(Car *car)   # try call:0x800dc210 M800dd27c:0..5 M800dc21c:0..67108863 M800dd7c4:0..3 M80089064:2..8 m800e38ec-800e38ec:0..1 M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648 a0:h14-14:257..260 M800dd27c:4..4 M800dd7c4:1..2 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003d858 void item_say(s32 item, s32 car)   # try call:0,0 a0:0..16 a1:0..3
+main 8003d88c void item_drop(Car *car)   # try call:0x800dc210 a0:h442-442:0..3000 m800e38ec-800e38ec:6..7 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003d8e0 void item_use(Car *car)   # try call:0x800dc210 a0:h442-442:0..4400 a0:h460-460:0..5 M8008cff0:0..1 m800e38ec-800e38ec:6..7 m800e3148-800e314a:65535..65535 work:0-64 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003de44 void item_fire_step(Car *car)   # try call:0x800dc210 a0:h444-444:0..20 a0:h442-442:0..900 a0:h444-444:18..18 work:0-64
+main 8003df1c void items_player(Car *car, const Buttons *b)   # try a1:h6-6:0..511 a0:h442-442:0..4400 a0:h444-444:0..3 a0:h446-446:0..2 m800e38ec-800e38ec:0..7 a0:h438-438:0..999 work:0-64 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003e0e4 s32 rival_near(Car *car)   # try call:0x800dc210 M80089064:1..4 M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648
+main 8003e240 void items_computer(Car *car)   # try a0:h442-442:0..65535 a0:h442-442:65024..65535 a0:h444-444:0..2 a0:h276-276:0..1023 a0:h438-438:0..999 M80089064:1..4 work:0-64 M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648
+main 8003e4ac void timers_step(Car *car)   # try a0:h448-448:0..60 a0:h450-452:0..2 a0:h454-454:0..2 a0:h456-456:0..300 a0:h458-458:0..2 a0:h462-462:0..2 a0:w148-148:4000..5000
+main 8003e6ec void shadow_from_wheels(Car *car)   # try a0:h454-454:0..1 a0:w28-28:3000..6144 a0:w300-300:~5000 a0:w348-348:~5000
+main 8003e920 void body_start(Car *car)
+main 8003ea74 void slide_show_start(Car *car)
+main 8003eaac void car_show_now(Car *car)
+main 8003eb14 void trick_knocked(Car *car)   # try call:0x800dc210 a0:h200-200:0..2600 a0:h418-418:0..12 a0:h22-22:0..511
+main 8003ef08 void trick_spin(Car *car)   # try call:0x800dc210 a0:w152-156:-9000..9000 a0:h22-22:0..511
+main 8003f08c void trick_blown(Car *car)   # try call:0x800dc210
+main 8003bbe4 s32 reel_is_idle(s32 player)   # try call:0 a0:0..1 m800e38ec-800e38ec:0..1 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003bc0c void reel_items(s32 player, const void *items, s32 count)   # try call:0,0x800e3960,3
+main 8003c410 s32 reel_result(s32 player)   # try call:0 a0:0..2 m800e38ec-800e38ec:6..7 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003c45c s32 reel_drop(s32 player)   # try call:0 a0:0..2 m800e38ec-800e38ec:6..7 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003c4a4 s32 reel_change(s32 player, s32 item)   # try call:0,3 a0:0..2 m800e38ec-800e38ec:6..7 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8002f20c s32 rival_find(const Car *car)   # try call:0x800dc210 M80089064:1..4
+main 8004bb40 void cars_lead(const Car *a, const Car *b, s32 *laps, s32 *distance)   # try a0:w236-236:0..90000 a1:w236-236:0..90000 a0:h14-14:0..1023 a1:h14-14:0..1023
+main 8004bc3c s32 cars_compare(s32 a, s32 b)   # try call:0,1 M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648
+main 8004bcf4 void ranks_update(void)   # try M800dc2fc:0..200000 M800dc4d8:0..200000 M800dc21c:0..50331648 M800dc3f8:0..50331648
+main 8003bb64 void reel_clear(s32 player)   # try call:0
+main 8003bb9c void reels_clear(void)   # try call:-
+main 8003bc30 void reels_step(s32 unused)   # try call:0 m800e38ec-800e38ec:0..7 m800e38e0-800e38e2:0..160 m800e38d6-800e38d6:1..3 m800e38d8-800e38dc:0..4095 m800e38e2-800e38e4:1..3 m800e38e8-800e38e8:-400..0 M8008cff0:0..1 M8008cffc:0..0 M8008cff4:0..1 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 8003bf60 void reel_draw(void)   # try call:- m800e38ec-800e38ec:0..7 m800e38d0-800e38d0:0..16 m800e38d2-800e38d2:0..7 m800e38d4-800e38d4:0..9 m800e38d8-800e38da:0..4095 m800e38de-800e38de:0..120 m800e38e0-800e38e0:0..20 m800e38e6-800e38ea:-500..500 M800e38f4:0x8008cf80..0x8008cf80
+main 8003c284 s32 reel_start(s32 player)   # try call:0 a0:0..2 m800e38ec-800e38ec:0..1 M800e38d4:0..9 m800e38ee-800e38ee:3..3 M800e38f0:0x8008cf80..0x8008cf80 M800e38f4:0x8008cf80..0x8008cf80 m800e3918-800e391a:3..3 M800e3914:0x8008cf80..0x8008cf80
+main 8003c35c s32 reel_stop(s32 player)   # try call:0 a0:0..2 m800e38ec-800e38ec:3..4 m800e38d8-800e38d8:0..4095 m800e38ee-800e38ee:3..3 M800e38f0:-2146906240..-2146906240 M800e38f4:-2146906240..-2146906240
+main 80039f80 void effect_size_set(s32 kind)   # try call:0 a0:-1..9
+main 8003a0a8 void effects_clear(void)   # try call:-
+main 8003a0dc s32 effect_new(s32 kind)   # try call:0 a0:0..7
+main 8003a178 void effect_start(Effect *e, const Position *place, s32 owner)   # try call:0x800e3490,0x800dc234,-1 a0:h0-0:0..9 a0:h10-10:0..511 work:0-64 a1:w0-4:~2000 a1:w0-8:~2000
+main 8003a724 void effect_end(Effect *e)   # try call:0x800e3490 M1f800300:0..0 M1f800304:0..0 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:254..255 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~300 M800e34a8:~300 M800e34ac:~300 b800e349a-800e349a:0..1 
+main 8003a7c4 void effect_to_blast(Effect *e)   # try call:0x800e3490 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:254..255 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~300 M800e34a8:~300 M800e34ac:~300 b800e349a-800e349a:0..1 
+main 8003a820 void effect_to_puff(Effect *e)   # try call:0x800e3490 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:254..255 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~300 M800e34a8:~300 M800e34ac:~300 b800e349a-800e349a:0..1 
+main 8003a874 void effect_step(Effect *e)   # try call:0x800e3490 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:254..255 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~3000 M800e34a8:~3000 M800e34ac:~3000 b800e349a-800e349a:0..1 b800e349b-800e349b:0..2 m800e3498-800e3498:0..120 m800e3498-800e3498:16..20 m800e3498-800e3498:112..116 m800e3498-800e3498:0..2 M800e349c:-100000..100000 M800e34a0:~200
+main 8003ad68 void effects_step(void)   # try call:- work:0-64 M8008cff0:0..1
+main 8003adbc void effect_draw(const Effect *e)   # try call:0x800e3490 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:3..3 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~3000 M800e34a8:~3000 M800e34ac:~3000 b800e349a-800e349a:0..1 b800e3492-800e3493:255..255 b800e3492-800e3493:3..4 b800e3492-800e3493:16..17 c800e34bc:800dc234,6 m800e3498-800e3498:0..9
+main 8003afe8 void effects_draw(void)
+main 80038620 void weapon_size_set(s32 kind)   # try call:0 a0:-1..6
+main 800386bc void weapons_clear(void)   # try call:-
+main 8003b050 void things_clear(void)   # try call:-
+main 800382c0 s32 car_touches(const Car *car, const Position *thing, s32 reach, s32 *where)   # try call:0x800dc210,0x800e3178,0x3000,0x800e2ed8 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~900 M800e317c:~900 M800e3180:~900 b800e3176-800e3176:0..1 a0:w28-28:3072..6144 a2:0..12288
+main 8003b0bc void things_hit_car(Car *car)   # try call:0x800dc210 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~300 M800e317c:~300 M800e3180:~300 b800e3176-800e3176:0..1 b800e31a8-800e31a8:0..4 b800e31a9-800e31a9:1..2 b800e31aa-800e31aa:254..255 M800e31ac:0x1f800300..0x1f800300 c800e31d8:800dc234,6 M800e31d8:~300 M800e31dc:~300 M800e31e0:~300 b800e31d6-800e31d6:0..1 b800e3490-800e3490:0..7 b800e3491-800e3491:1..2 b800e3492-800e3492:254..255 M800e3494:0x1f800300..0x1f800300 c800e34a4:800dc234,6 M800e34a4:~300 M800e34a8:~300 M800e34ac:~300 b800e349a-800e349a:0..1 b800e34d4-800e34d4:0..7 b800e34d5-800e34d5:1..2 b800e34d6-800e34d6:254..255 M800e34d8:0x1f800300..0x1f800300 c800e34e8:800dc234,6 M800e34e8:~300 M800e34ec:~300 M800e34f0:~300 b800e34de-800e34de:0..1 m800dc3c8-800dc3c8:0..1 m800dc3d8-800dc3d8:0..1 b800dc3b1-800dc3b1:0..4 b800dc227-800dc227:0..2 b800dc214-800dc214:0..5
+main 800386f0 s32 target_find(s32 car, s32 dir_x, s32 dir_z)   # try call:0,4096,0 a0:0..3 a1:-4096..4096 a2:-4096..4096
+main 800388cc void weapon_fire(Weapon *w, Car *car)   # try call:0x800e3148,0x800dc210 a0:h0-0:0..5 a1:h454-454:0..1 a1:w28-28:3072..6144 a1:w216-216:-900..900
+main 80038e68 void weapon_end(Weapon *w)   # try call:0x800e3148 M1f800300:0..0 M1f800304:0..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~300 M800e317c:~300 M800e3180:~300 b800e3176-800e3176:0..1 b800dc3e1-800dc3e1:0..1
+main 80038f1c void weapon_smoke(Weapon *w)   # try call:0x800e3148 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~300 M800e317c:~300 M800e3180:~300 b800e3176-800e3176:0..1 
+main 80038f84 void weapon_blast(Weapon *w)   # try call:0x800e3148 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~300 M800e317c:~300 M800e3180:~300 b800e3176-800e3176:0..1 
+main 80038fec void weapon_puff(Weapon *w)   # try call:0x800e3148 work:0-64 M1f800300:0..0 M1f800304:0..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~300 M800e317c:~300 M800e3180:~300 b800e3176-800e3176:0..1 
+main 8003904c void weapon_steer(Weapon *w)   # try call:0x800e3148 a0:h0-0:0..3 a0:h46-46:0..770 a0:w48-52:~9000
+main 80039294 void weapon_step(Weapon *w)   # try call:0x800e3148 work:0-64 M1f800300:0..0 M1f800304:0..0 M8008cff0:-1..0 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:254..255 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~3000 M800e317c:~3000 M800e3180:~3000 b800e3176-800e3176:0..1 b800e3177-800e3177:-1..2 m800e3174-800e3174:0..3 M800e3150:-4096..4096 M800e3154:-4096..4096 M800e3158:-900..900 M800e315c:-200000..600000 M800e3160:-200000..200000 M800e3164:-200000..200000 M800e3168:-300000..300000 m800dc3d4-800dc3d4:0..1 b800dc3e1-800dc3e1:0..1 m800dc5b0-800dc5b0:0..1 b800dc211-800dc211:-1..0
+main 80039c88 void weapons_step(void)
+main 80039cd4 void weapon_draw(const Weapon *w)   # try call:0x800e3148 b800e3148-800e3148:0..4 b800e3149-800e3149:1..2 b800e314a-800e314a:3..3 M800e314c:0x1f800300..0x1f800300 c800e3178:800dc234,6 M800e3178:~3000 M800e317c:~3000 M800e3180:~3000 b800e3176-800e3176:0..1 b800e314a-800e314b:3..4 b800e314a-800e314b:255..255 b800e314a-800e314b:3..4 b800e314a-800e314b:16..17 c800e3190:800dc234,6 M800e316c:0..100000
+main 80039f18 void weapons_draw(void)
+main 80052990 void area_use(DrawArea *a)
+main 80052b20 Model *model_prepare(Model *m)
+main 80052ba0 void model_unbend(Model *m, const Shapes *s)
+main 80052c04 void model_bend(Model *m, const Shapes *s, s32 shape, s32 part)   # try a3:-4096..8192
+main 80052c84 Shapes *shapes_prepare(Shapes *s)
+main 80052d10 void matrix_push(void)
+main 80052d40 void matrix_pop(void)
+main 80052d78 void views_clear(void)
+main 80052d8c void view_reset(void)
+main 80052dc0 void matrix_move(s32 x, s32 y, s32 z)   # try a0:-9999999..9999999 a1:-9999999..9999999 a2:-999999..999999
+main 80052e80 void matrix_use(s32 depth)   # try a0:0..70000
+main 80052ef0 void matrix_turn_z(s32 a)   # try a0:-9000..9000
+main 80052ff0 void matrix_turn_y(s32 a)   # try a0:-9000..9000
+main 800530f0 void matrix_turn_x(s32 a)   # try a0:-9000..9000
+main 800531f0 void matrix_scale(s32 x, s32 y, s32 z)   # try a0:-32768..32767 a1:-32768..32767 a2:-32768..32767
+main 800532c0 s32 model_part_draw(const Model *m, s32 part, PartOther other)
+main 80053524 s32 model_draw(const Model *m, s32 n, PartOther other)
+main 800547c0 void area_split_set(DrawArea *a, s32 area, s32 depth, s32 far_depth)   # try a1:-1..300 a2:-1..300 a3:-1..300
+main 800547f0 void area_depth_set(DrawArea *a, s32 depth)   # try a1:-1..300
+main 80054800 u32 area_mode(void)
+main 80054860 void area_size_set(DrawArea *a, s32 x, s32 y, s32 w, s32 h)   # try a3:0..1024 a4:0..512
+main 80054a90 void area_place(DrawArea *a, const s16 *at, const s16 *box)
+main 80054b10 void view_set(const Matrix *v)
+main 80054b60 void vertices_copy(Vertex *to, const Vertex *from, s32 n)   # try a2:0..20
+main 80054bf0 void vertices_bend(Vertex *v, const s16 *list, s32 part)   # try a2:-32768..32767
+main 80054c90 void view_get(Matrix *v)
+main 80054ce0 const s32 *polygons_10(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80054e40 const s32 *polygons_14(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80054fb0 const s32 *polygons_12(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80055130 const s32 *polygons_16(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 800552a0 const s32 *polygons_18(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80055420 const s32 *polygons_22(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 800555c0 const s32 *polygons_20(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80055760 const s32 *polygons_24(const s32 *p, s32 n, const Vertex *v)   # try a1:0..1
+main 80055920 const s32 *polygons_26(const s32 *p, s32 n, const Vertex *v)   # try call:0x1f800320,1,0x1f800300 m1f800300-1f800304:-1500..1500 m1f800308-1f80030c:-1500..1500 m1f800310-1f800314:-1500..1500 m1f800318-1f80031c:-1500..1500 m1f800300-1f80031c:-300..300 m1f800300-1f80031c:-900..900 m1f800300-1f80031c:-900..900 M1f800320:65536..65536 M1f800324:196610..196610 M1f800328:1..2000000000 M1f80032c:1..2000000000 M1f800330:1..2000000000 M1f800334:1..2000000000 M1f800338:1..2000000000 M1f80033c:1..2000000000 M1f800340:1..2000000000 M1f800340:65536..65536 M1f800344:2..2
+main 80055aa0 const s32 *polygons_27(const s32 *p, s32 n, const Vertex *v)   # try call:0x1f800320,1,0x1f800300 m1f800300-1f800304:-1500..1500 m1f800308-1f80030c:-1500..1500 m1f800310-1f800314:-1500..1500 m1f800318-1f80031c:-1500..1500 m1f800300-1f80031c:-300..300 m1f800300-1f80031c:-900..900 m1f800300-1f80031c:-900..900 M1f800320:65536..65536 M1f800324:196610..196610 M1f800328:1..2000000000 M1f80032c:1..2000000000 M1f800330:1..2000000000 M1f800334:1..2000000000 M1f800338:1..2000000000 M1f80033c:1..2000000000 M1f800340:1..2000000000 M1f800344:65536..65536 M1f800348:196610..196610
+main 80053b60 void matrix_clear(void)
+main 80053b90 void matrix_apply(Corner *to, const Vertex *from)   # try a1:h0-4:-32768..32767
+main 80053bc0 s32 point_in_quad(u32 at, u32 a, u32 b, u32 c, u32 d)
+main 80053d20 void display_set(const s16 *at)
+main 80053dfc u32 *slot_now(void)
+main 80053e30 void chain_put(u32 *slot, const u32 *first, u32 *last)
+main 80053fbc void packet_put(s32 depth, u32 *packet)   # try a0:0..70000
+main 80053ff4 void packet_put_here(u32 *packet)
+main 8005401c void packet_put_last(u32 *packet)
+main 80054008 void packet_put_first(u32 *packet)
+main 80054030 void area_clear(u32 colour)
+main 80054100 void area_clear_rgb(s32 r, s32 g, s32 b)   # try call:9,99,200 a0:0..255 a1:0..255 a2:0..255
+main 80054130 void quad_flat(const Point *a, const Point *b, const Point *c, const Point *d, u32 colour)   # try call:0x1f800200,0x1f800208,0x1f800210,0x1f800218,0x123456 M1f800200:-200..520 M1f800204:-150..390 M1f800208:-200..520 M1f80020c:-150..390 M1f800210:-200..520 M1f800214:-150..390 M1f800218:-200..520 M1f80021c:-150..390 a4:0..16777215
+main 800541e0 void quad_smooth(const Point *a, const Point *b, const Point *c, const Point *d, u32 ca, u32 cb, u32 cc, u32 cd)   # try a0:w0-4:-200..520 a1:w0-4:-200..520 a2:w0-4:-200..520 a3:w0-4:-200..520
+main 800542b0 s32 model_part_draw_cut(const Model *m, s32 part, PartOther other)   # try work:0-384 work:452-508
+main 80054514 s32 model_draw_cut(const Model *m, s32 n, PartOther other)   # try work:0-384 work:452-508
+main 80052210 void picture_place(const u32 *file, Picture *to)
+main 80052410 void list_append(Linked *list, Linked *item)
+main 80056820 const s32 *polygons_cut_10(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80056c20 const s32 *polygons_cut_14(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80057060 const s32 *polygons_cut_12(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 800574e0 const s32 *polygons_cut_16(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80057a40 const s32 *polygons_cut_18(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80058090 const s32 *polygons_cut_22(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80058860 const s32 *polygons_cut_20(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80058fe0 const s32 *polygons_cut_24(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80059790 const s32 *polygons_cut_26(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 80059ca0 const s32 *polygons_cut_27(const s32 *p, s32 n, const Vertex *v)   # try M1f800198:1..80 a2:h0-255:-3000..3000 m1f8001ac-1f8001b3:-20..340 work:0-384 work:452-508
+main 8005a480 void area_lens_set(DrawArea *a, s32 distance, s32 nearest, s32 farthest)   # try a1:16..1000 a2:-5..200 a3:0..60000
+# parts of polygons_cut... (not separate any more): 80055c40 80055c84 80055d0c 80055d94 80055e1c 800561c0 8005629c 80056328 800563b4 80056440 80055ea4 80055ecc 800564cc 800564f4 80057dd4 80057dd8 800584e0 800584e4 80058c54 80058c58 8005a530 8005a5c0 8005a620 8005a6b0 8005a860 8005a920 8005ab60 8005ab8c 8005aed0 8005afd4 8005b080 8005b12c 8005b1d8 8005b290 8005b4b0 8005b640 8005b6f4 8005b7a8 8005b85c 8005b93c 8005bcc0 8005bfc0 8005bfe4 8005c450 8005c470 8005c584 8005c6c0 8005c680
+# parts of polygons_cut..., one each (what a single polygon does): 80056a50 80056e74 800572d8 80057c9c 80057ca0 800583a8 800583ac 80058b1c 800592d8 8005a14c
+main 8001561c const Buttons *buttons_of(s32 player)   # try a0:-2..99
+main 80015664 const Buttons *buttons_nothing(void)
+main 80010300 const GroundPiece *ground_piece_at(u32 at, const GroundPiece *from, const GroundPiece *end, const Vertex *corners)   # try a0:~200
+main 800536c8 s32 crossing_height(void)   # try M800e61a0:-300..300 M800e61a4:-300..300 M800e61a8:~5000 M800e61ac:~5000
+main 800537a8 s32 triangle_height(u32 at, const Vertex *a, const Vertex *b, const Vertex *c)   # try a0:~200
+main 80053908 s32 quad_height(u32 at, const Vertex *a, const Vertex *b, const Vertex *c, const Vertex *d)   # try a0:~200
+main 80011280 void dust_step(Billboard *p)   # try a0:h30-30:0..3
+main 800112dc void spark_step(Billboard *p)   # try a0:b32-32:1..2 a0:b33-33:0..2
+main 80011354 void star_step(Billboard *p)   # try call:0x1f800200 a0:b32-32:0..3 a0:b33-33:0..3 a0:b34-34:0..9
+main 800113d0 void smoke_step(Billboard *p)
+main 80011884 void car_dust(const Car *car)   # try a0:b1-1:-1..2 a0:b4-4:0..8 a0:h448-448:0..60 a0:h450-454:0..60 a0:h456-456:0..120 a0:h458-458:0..310 a0:h440-440:0..60 a0:b442-442:0..4 a0:b417-417:0..4 a0:w196-196:0..300 a0:h206-206:-300..300 a0:w456-456:0..0 a0:w288-288:0..15 a0:h292-292:-1..1 a0:w304-304:-4000..2000 a0:w312-312:0..15 a0:h316-316:-1..1 a0:w328-328:-4000..2000 a0:w336-336:0..15 a0:h340-340:-1..1 a0:w352-352:-4000..2000 a0:w360-360:0..15 a0:h364-364:-1..1 a0:w376-376:-4000..2000 M8008cff0:0..1 M8008cff4:0..2
+main 80041fd0 void look_at(Position *out, const Position *from, const Position *to)   # try a1:~0 M800dd244:~5000
+main 80013530 void camera_start(Position *c, const Car *car)   # try a1:b9-9:0..3 a1:b4-4:0..8
+main 80013718 s32 camera_is_outside(const Car *car)   # try call:0x800dc210 a0:b4-4:0..8 M800dd2a8:0..500 M800dd2ac:0..900
+main 8001375c void camera_follow(Position *c, Car *car, const Buttons *b)   # try a1:b9-9:0..3 a1:b4-4:0..8 a1:h440-440:0..60 a1:b442-442:0..4 a1:b417-417:0..4 a2:b6-6:0..63 M800dd2a8:~900 M800dd2ac:~900 M800dd2b0:~600 M800dd2b8:~2000
+main 80014058 void camera_follow_weapon(Position *c, const Weapon *w, const Buttons *b)   # try call:0x800dd244,0x800e3148,0x8008966c a2:b6-6:0..63 a1:w88-104:~3000 a1:w40-40:~3000
+main 800256b4 void car_unbend(s32 type, s32 level)
+main 8002573c void cars_unbend(void)
+main 80025400 void car_bend(const Car *car, s32 level)
+main 8001256c void car_draw(const Car *car, s32 far)   # try work:0-384 work:452-508 a0:b1-1:-1..1 a0:h450-450:0..60 a0:h454-454:0..60 a0:h456-456:0..120 a0:h458-458:280..310 a0:h458-458:0..60 a0:h440-440:0..60 a0:w28-28:2000..6000 m800e4554-800e4557:0..0 b800e4557-800e4557:0..2 M80089060:0..1
+main 80012d78 void cars_draw(void)   # try work:0-384 work:452-508 b800dc211-800dc211:-1..2 b800dc324-800dc324:0..1 m800dc3c8-800dc3c8:0..60 b800dc3ca-800dc3ca:0..4 m800dc3d4-800dc3d4:0..60
+main 80010050 void trees_draw(const Trees *t, s32 square)   # try work:452-508
+main 80026350 void flares_draw(const FlareList *list)   # try work:452-508
+main 80025ff4 void ground_part_turn(s32 part)
+main 80026090 void ground_draw(void)   # try work:0-384 work:452-508
+main 80014100 void buttons_clear(s32 player)   # try call:0 call:1
+main 80014150 u32 buttons_pack(s32 player, s32 is_short)   # try call:0,0 a0:0..1 a1:0..1
+main 80014284 void buttons_unpack(s32 player, u32 v)   # try call:0,0 a0:0..1 a1:-90000000..90000000
+main 8001303c void cars_clear(void)
+main 80012ff4 void catch_up_clear(void)   # try M80089064:0..8
+main 8003f16c void car_update(Car *car, const Buttons *b)   # try work:0-384 work:452-508 a0:b1-1:-1..1 a0:b276-276:0..1 a0:h440-440:0..60 a0:b442-442:0..4 a0:b417-417:0..4 a0:h448-448:0..3 a0:h456-456:0..3 a0:h202-202:0..3 a0:w412-412:-60000..200000 M8008cff0:0..1 M8008cff4:0..2
+main 8003f528 void car_items(Car *car, const Buttons *b)   # try a0:b1-1:-1..1 a0:b276-276:0..1 a0:h440-440:0..60 M8008cff0:0..1 M8008cff4:0..2 M800dd26c:0..1
+main 800130f4 void race_run(void)   # try work:0-384 work:452-508
+main 8004c6c0 void hits_clear(void)
+main 80049644 void hit_clear(Car *car)
+# parts of car_dust (not separate any more): 8001124c 8001145c 800114dc 80011550 800115dc 8001166c
+main 8002387c void car_motion_wheels(Car *car)   # try work:0-24 a0:b1-1:0..1 a0:b13-13:0..1 a0:h454-458:0..2 a0:h456-456:0..1 a0:w152-152:-250000..500000 a0:w156-156:~60000 a0:w408-408:2000..4096 a0:w412-412:0..400000 a0:b416-416:0..2 a0:h462-462:0..1 a0:b417-417:0..0 a0:h440-440:0..0 a0:w144-144:~600 M1f8000f0:~1000 M1f8000f4:0..4096 M1f8000f8:0..4096 b1f8000fc-1f8000fd:0..1 a0:b23-23:0..1 a0:h448-448:0..1 a0:w280-280:0..4096 a0:w284-284:0..4096 a0:w100-100:~500 a0:w432-432:~300 a0:b200-200:0..5
+main 800378f4 void car_motion_hover(Car *car)   # try work:0-24 call:0x800dc210 b800dc212-800dc212:4..4 b800dc214-800dc214:4..4 a0:b1-1:0..1 a0:b13-13:0..1 a0:h454-458:0..2 a0:h456-456:0..1 a0:w152-152:-250000..500000 a0:w156-156:~60000 a0:w408-408:2000..4096 a0:w412-412:0..400000 a0:b416-416:0..2 a0:h462-462:0..1 a0:b417-417:0..0 a0:h440-440:0..0 a0:w144-144:~600 M1f8000f0:~1000 M1f8000f4:0..4096 M1f8000f8:0..4096 b1f8000fc-1f8000fd:0..1 a0:b23-23:0..1 a0:h448-448:0..1 a0:w280-280:0..4096 a0:w284-284:0..4096 a0:w100-100:~500 a0:w432-432:~300 a0:b200-200:0..5
+main 800381b0 void car_motion_leaning(Car *car)   # try work:0-24 call:0x800dc210 b800dc212-800dc212:5..5 b800dc214-800dc214:5..5 a0:b1-1:0..1 a0:b13-13:0..1 a0:h454-458:0..2 a0:h456-456:0..1 a0:w152-152:-250000..500000 a0:w156-156:~60000 a0:w408-408:2000..4096 a0:w412-412:0..400000 a0:b416-416:0..2 a0:h462-462:0..1 a0:b417-417:0..0 a0:h440-440:0..0 a0:w144-144:~600 M1f8000f0:~1000 M1f8000f4:0..4096 M1f8000f8:0..4096 b1f8000fc-1f8000fd:0..1 a0:b23-23:0..1 a0:h448-448:0..1 a0:w280-280:0..4096 a0:w284-284:0..4096 a0:w100-100:~500 a0:w432-432:~300 a0:b200-200:0..5
+main 80020858 void car_reset(Car *car)
+main 80041cb0 void car_places(Car *car)   # try work:0-24 a0:h440-440:0..32 a0:b442-442:0..4 a0:h466-466:0..31 a0:w288-288:0..15 a0:w312-312:0..15 a0:w384-384:~50 a0:b1-1:-1..0 b1f800108-1f800108:0..1 a0:w36-36:~3
+main 80049978 void cars_hit(Car *first, Car *second)   # try work:0-24 call:0x800dc210,0x800dc3ec c800dc264:800dc440,3 M800dc264:~25000 M800dc268:~25000 M800dc26c:~9000 M800dc2a8:~250000 M800dc484:~250000 M800dc2b0:~200000 M800dc48c:~200000 M800dc2b4:~200000 M800dc490:~200000 M800dc2b8:~90000 b800dc211-800dc211:-1..1 b800dc3ed-800dc3ed:-1..1 b800dc227-800dc227:0..1 b800dc403-800dc403:0..1 m800dc3d8-800dc3d8:0..1 m800dc5b4-800dc5b4:0..1 m800dc2da-800dc2da:29..30 m800dc4b6-800dc4b6:29..30 M800dc228:4000..5000 M800dc404:4096..4096 m800dc3c8-800dc3c8:0..0 m800dc5a4-800dc5a4:0..0 b800dc3b1-800dc3b1:0..0 b800dc58d-800dc58d:0..0 M8008cff0:0..0 b800dc3f0-800dc3f0:3..3
+main 8004c6cc void hit_note(s32 strength, s32 side, s32 front)   # try call:5000,1,2 a0:0..9000 a1:~300 a2:~300 M8008eae4:0..9000
+# parts of car_motion... (not separate any more): 80021bb0 80021d58 80021e30 800220d4 800221d8 80022a38 80022f6c 800231c8 800233e8 8002358c 80023610 80036e00 80037498 800376a0 80037be0 80037e10 8003812c
+# parts of car_places and cars_hit (not separate any more): 80041600 8004168c 8004179c 80049650 800496e0 80049770 800497c0 80049844 800498c4
+main 8002ae50 s32 pair_big(s32 c, s32 before)   # try a0:32..127 a1:32..127
+main 8002aea4 s32 pair_small(s32 c, s32 before)   # try a0:32..127 a1:32..127
+main 8002aef4 s32 pair_title(s32 c, s32 before)   # try a0:32..127 a1:32..127
+main 8002af44 void letter_draw(s32 code)   # try a0:32..131 b8008c054-8008c054:0..4
+main 8002c1b4 s32 letter_width(s32 c)   # try a0:32..127
+main 8002bdd8 void text_page(void)
+main 8002be6c void text_begin(void)
+main 8002bfc8 void text_place(s32 x, s32 y)
+main 8002bffc void text_buttons(s32 set)   # try call:0 a0:0..4
+main 8002be98 void text_style(s32 n)
+main 8002bf94 void text_move(s32 x, s32 y)
+main 8002b158 void text_draw(const char *text)
+main 8002b9d0 void text_at(s32 x, s32 y, const char *text)   # try call:100,100,0x80084540 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002b9fc void text_centred(s32 x, s32 y, const char *text)
+main 8002bbec void text_right(s32 x, s32 y, const char *text)
+main 8002c008 s32 text_width(const char *text)   # try call:0x80084540 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002c15c s32 text_height(const char *text)   # try call:0x80084540 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002b240 void text_quick(s32 x, s32 y, u32 colour, const char *text)
+main 8002b400 void number_1(s32 n)
+main 8002b434 void number_2_zero(s32 n)   # try call:9 a0:-3..320 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002b674 void number_2(s32 n)   # try a0:-3..320
+main 8002b710 void number_3(s32 n)   # try a0:-3..3200
+main 80020e90 void kept_clear(void)
+main 80020edc void kept_start(void)
+main 80020eec void kept_stop(void)
+main 80020ef8 void kept_show(void)
+main 80020f34 void kept_put(void)
+main 80020f7c u32 *kept_alloc(s32 words)   # try m80089ca4-80089ca5:0..56
+main 80020fec void kept_link(u32 *packet)
+main 8002125c void box_draw(s32 x, s32 y, s32 w, s32 h, u32 colour, s32 is_clear)   # try a5:0..1 M80089ca0:0..1 M80089ca4:0..40
+main 80021360 void line_draw(s32 x0, s32 y0, s32 x1, s32 y1, u32 colour)
+main 8005216c void picture_draw(s32 x, s32 y, const Picture *p)
+main 80028240 void dial_set(Model *m)
+main 80028264 void slipstream_frame(const Car *car)   # try b800e457c-800e457c:0..1
+main 800284a8 void dial_draw(const Car *car)   # try b800e457c-800e457c:0..1 b800e457e-800e457e:0..1 a0:b416-416:0..2 a0:b200-200:0..5 a0:h206-206:-300..300
+main 800287b8 void slipstream_draw(const Car *car)   # try b800e457c-800e457c:0..1 a0:w284-284:0..4096
+main 80028938 void laps_draw(const Car *car, s32 coloured)   # try b800e457c-800e457c:0..1 a0:b15-15:-20..20 M800dd214:1..20 M800dd7c4:0..2 a1:0..1
+main 80028b10 void place_draw(const Car *car)   # try call:0x800dc210 b800e457c-800e457c:0..1 a0:b14-14:1..6
+main 80028bfc void points_draw(s32 coloured)   # try call:1 a0:0..1 b800e457c-800e457c:0..1 M800dd7b0:0..20 M800dd7b4:0..20 M800dd7c4:0..2 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 80028cfc void standing_draw(const Car *car)   # try M800dd27c:0..5 M8008906c:0..1
+main 8002aa48 void tries_draw(s32 type, s32 tries)   # try call:1,3 a0:-1..9 a1:0..4 M800e2ee8:0..14 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002c1f0 void face_draw(s32 x, s32 y, s32 type)   # try call:100,50,1 a2:-1..9 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 80028db4 void coins_draw(const Car *car)   # try a0:b439-439:0..30 a0:h450-450:0..60 a0:h452-452:0..60 a0:h454-454:0..60 a0:h456-456:0..60 a0:h458-458:0..60 a0:h462-462:0..60 a0:w28-28:3000..5000
+main 800290b4 void map_draw(s32 mine)   # try b800e457c-800e457c:0..1 b800e457d-800e457d:0..1 m800dc3d4-800dc3d4:0..1 M80089064:1..5
+main 800298a4 void total_draw(const Car *car, s32 laps, s32 with_record)   # try call:0x800dc210,3,1 a1:1..3 a2:0..1 M800dd214:3..3 M800dd738:0..99999 M800dd49c:0..99999 M800dd474:0..3333 b800e457c-800e457c:0..1 M800e2ee8:0..14 M800e2e80:0..3 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 80029b50 void lap_times_draw(const Car *car, s32 laps, s32 with_record)   # try call:0x800dc210,3,1 a1:0..3 a2:0..1 M800dd214:3..4 M800dd738:0..99999 M800dd48c:179999999..179999999 M800dd494:0..99999 M800dd49c:0..99999 b800e457c-800e457c:0..1 M800dd730:0..3333 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 80029f34 void long_total_draw(const Car *car, s32 laps)   # try call:0x800dc210,3 a1:0..9 M800dd214:3..9 M800dd738:0..99999 b800e457c-800e457c:0..1 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002a04c void long_lap_times_draw(const Car *car, s32 laps)   # try call:0x800dc210,3 a1:0..9 M800dd214:1..9 M800dd738:0..99999 M800dd5cc:~99999 M800dd5d4:~99999 M800dd5dc:~99999 M800dd5e4:179999999..179999999 M800dd5ec:~99999 b800e457c-800e457c:0..1 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002a460 void single_laps_draw(const Car *car, s32 laps, s32 with_record)   # try call:0x800dc210,3,1 a1:0..7 a2:0..1 M800dd708:0..99999 M800dd70c:0..99999 M800dd734:-1..99 M800dd730:0..99 b800e457c-800e457c:0..1 M800e2ee8:0..14 M800e2e80:0..3 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002a948 void times_draw(const Car *car)   # try a0:b15-15:-3..3 M800dd27c:0..5 M8008906c:0..1
+main 80028874 void message_clear(void)
+main 800288d0 void message_draw(void)   # try M800e2eb8:0..9
+main 80029818 void blink_clear(void)
+main 80029824 void blink_step(void)
+main 80032f24 u32 colour_wave(u32 a, u32 b)   # try call:0x2020ff,0xffff
+main 80029850 void warning_draw(const char *text, u32 a, u32 b)   # try call:0x80084540,255,65280 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+main 8002aacc void warnings_draw(const Car *car)   # try a0:h440-440:0..60 a0:b442-442:0..5 a0:b8-8:0..3 M800dd27c:0..4 b800e2e88-800e2e88:0..4
+main 8002addc void panel_start(void)
+main 8002ac3c void panel_draw(s32 n)   # try b800e457c-800e457c:0..2 M800dd27c:0..4 M800dd26c:0..1
+main 8002ad38 void replay_draw(void)   # try call:- M800e2ee8:0..14 M8008ebb0:0..1 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300 M8008ec84:-2146922496..-2146922496 M1f800180:-2146500608..-2146500608
+# do nothing, not needed any more: 80020f74 800290ac
+# one order to the 3D chip each, now in platform/geometry.h: 800102d0 800102dc 800102e8 800102f4 80054820 8005482c
+# a loop that only lets time go by: 80010520
+# never called: 80010000 80044cf0
+# part of picture_stop: 80054840
+main 80026730 void sweep_from_camera(s32 end)   # try a0:0..1
+main 80026918 void sweep_camera(s32 step, s32 steps)   # try a0:0..140 a1:30..135 m800e2e98-800e2ea7:0..255
+main 80042f64 void big_letter_draw(s32 letter)
+main 80043018 void big_word_draw(s32 x, s32 y, s32 z, s32 word)   # try call:0,0,-640,1 a3:0..12
+main 800272f4 void count_draw(s32 number)   # try a0:0..3 M800e2e90:0..15
+main 80027438 void signs_draw(s32 track)   # try b800e2e8a-800e2e8a:0..200 b800e2e8b-800e2e8b:0..2 b800e2e8c-800e2e8c:0..5 M800e2e90:0..15
+main 80026ae4 void race_state_start(s32 track)   # try M800dd27c:0..6
+main 80026b90 s32 race_winner(void)   # try M800dd27c:0..5 M8008906c:0..1 M800dd214:1..4 M800dd7b0:0..6 M800dd7b4:0..6 M80089068:1..3 b800dc21f-800dc21f:-4..5 b800dc211-800dc211:-1..2 b800dc3fb-800dc3fb:0..5 b800dc3ed-800dc3ed:-1..2 M80089064:1..2
+main 80026d88 void race_state_step(s32 track)   # try M8008ebb0:1..1 b800e2e88-800e2e88:0..4 M800e2e8e:0..180 M800dd27c:0..5 M8008906c:0..1 b800dc21f-800dc21f:0..5 M800dd738:107999999..108000002
+main 80025f88 void track_things_start(void)
+main 80025fb4 void track_things_step(void)
+main 80026020 void track_things_draw(void)   # try work:0-1020
+main 8002604c s32 track_echo_at(s32 distance)
+main 800275b8 void echo_start(void)
+main 800275e0 void echo_step(void)   # try M800e2ea8:0..1
+main 800258c8 void billboards_clear(void)
+main 80025928 void billboards_step(void)
+main 80025970 void billboards_draw(const Billboard *b, s32 x, s32 z, s32 y)
+main 80025e80 void billboards_show(void)
+main 80024dcc void sky_draw(const Position *c)   # try work:0-1020 M800dd240:2149560320..2149560320 M801fb008:2149560576..2149560576 M801fb100:4..6 M801fb104:0..0 M801fb108:0..64 M801fb10c:0..511 M801fb110:256..256 M801fb114:32..96 M801fb118:0..640 M801fb11c:480..511 M801fb120:-60..60 M801fb124:0..3 M801fb128:0..3 M801fb12c:0..3 M801fb130:0..3 a0:w12-12:0..4095 a0:w20-20:0..4095 M8008cff0:0..1
+main 80042104 s32 shot_zoom(const Position *a, const Position *b, s32 size, s32 least, s32 most)   # try call:0x800dc234,0x800dd244,300,20,900
+main 80042bc0 s32 lines_cross(const Place2 *a, const Place2 *b, const Place2 *c, const Place2 *d, Place2 *where)
+main 800421f0 void gates_measure(ReplayCameras *f, const TrackPath *path)
+main 80042354 void replay_cameras_load(ReplayCameras *f, const TrackPath *path)   # try work:0-1020
+main 8004254c void replay_start(const Car *car)
+main 8004257c u16 replay_camera(Position *out, const Car *car)   # try call:0x801ff000,0x800dc210 M800e533c:0..1 a1:w36-40:~3000 a1:w236-236:~300
+main 80042b94 u8 replay_shot_kind(void)
+main 8003b6c8 void weapon_hits_things(Weapon *w)   # try call:0x800e3148 a0:b0-0:0..4
+main 8003b87c void blast_hits_things(const Effect *e)   # try call:0x800e3490
+main 8003b99c void things_step(void)   # try work:0-64 b800e3148-800e3148:0..4 b800e3149-800e3149:2..2 b800e3490-800e3490:1..1 b800e34d4-800e34d4:0..5 b800e34d5-800e34d5:2..2
+# parts of sky_draw (not separate any more): 80024660 8002499c
+main 80032dbc void menu_part_set(MenuDraw draw, s32 x, s32 y, s32 w, s32 h)
+main 80032de4 void menu_lens_set(s32 v)
+main 80032df0 void menu_farthest_set(s32 v)
+main 80032dfc void menu_ok_set(u32 buttons)
+main 80032e08 s32 menu_down(Menu *m)   # try call:0x8008c70c a0:w0-0:0..3 a0:b5-5:0..1
+main 80032e98 s32 menu_up(Menu *m)   # try call:0x8008c70c a0:w0-0:0..3 a0:b5-5:0..1
+main 80032b50 s32 menu_loop(s32 who, void *state, MenuStep step, MenuDraw draw)   # try loop
+main 80033004 s32 menu_run(s32 who, Menu *m, MenuStep step, MenuDraw draw)   # try loop
+main 8003309c s16 menu_step(Menu *m, u32 first, u32 second)   # try call:0x8008c70c,0,0 a0:h26-26:-1..1 a0:b4-7:0..1 a1:0..65535 a2:0..255 a0:w0-0:-1..3
+main 8003323c void menu_draw(Menu *m)   # try a0:h26-26:-1..1 a0:b6-6:0..1
+main 800334e0 void screen_fill(u32 colour)   # try loop
+main 8003356c void menu_files_load(void)   # try loop
+main 800336e4 void wallpaper_draw(void)   # try call:- m8008c5bc-8008c5bc:127..127
+main 800337fc void menu_things_draw(void)
+main 800339ac void screen_shaded(u32 a, u32 b, u32 c, u32 d)
+main 80033a34 void rainbow_draw(void)   # try call:- b8008c5ec-8008c5ec:0..255 b8008c5f0-8008c5f0:0..2 b8008c5f4-8008c5f4:0..2
+main 80033b48 void menu_shade_draw(void)   # try call:- b800e4565-800e4565:0..1
+main 80033c04 void screen_tint(u32 colour)   # try call:0x404040
+main 80033c88 void menu_paper_draw(void)   # try call:- b800e4564-800e4564:0..32
+main 80033cf4 void menu_paper_load(void)   # try loop
+main 80033d50 void menu_back_draw(void)   # try call:- b800e4564-800e4564:0..32
+main 80033d94 void menu_back_still(void)   # try call:- b800e4564-800e4564:0..32
+main 80033dcc void title_draw(void *unused)
+main 80033e48 s32 title_step(TitleState *t, u32 first, u32 second)   # try a0:w8-8:0..2
+main 80033ea0 void title_load(void)   # try loop
+main 80033f04 s32 title_run(void)   # try loop
+main 80033f60 s32 main_menu_step(Menu *m, u32 first, u32 second)   # try loop
+main 800340a0 s32 main_menu_run(void)   # try loop
+main 80034130 void dialog_draw(Dialog *d)
+main 80034288 s32 dialog_step(Dialog *d, u32 first, u32 second)   # try a0:h28-28:0..3 a1:0..65535 a0:w8-8:-1..1 a0:h16-16:-1..-1
+main 8003439c s32 dialog_run(const char *title, const char *text, const char *const *answers, s32 count, s32 first, s32 when_card_gone, s32 time)   # try loop
+main 80034600 void dialog_show(const char *title, const char *text, s32 time)   # try loop
+main 8003463c void dialog_1(const char *title, const char *text, const char *a, s32 time)   # try loop
+main 8003467c void dialog_1_card(const char *title, const char *text, const char *a, s32 time)   # try loop
+main 800346b8 s32 dialog_2(const char *title, const char *text, const char *a, const char *b, s32 first, s32 time)   # try loop
+main 80034704 s32 dialog_2_card(const char *title, const char *text, const char *a, const char *b, s32 first, s32 when_card_gone, s32 time)   # try loop
+main 80034750 s32 dialog_3(const char *title, const char *text, const char *a, const char *b, const char *c, s32 first, s32 time)   # try loop
+main 800347a4 s32 dialog_3_card(const char *title, const char *text, const char *a, const char *b, const char *c, s32 first, s32 when_card_gone, s32 time)   # try loop
+main 800347f8 void card_problem(s32 what, s32 port)   # try loop
+main 800349d0 void vehicle_menu_draw(Menu *m)
+main 80034b80 void vehicles_enable(void)   # try call:-
+main 80034ba0 s32 vehicle_choose(const char *title)   # try loop
+main 80034be8 s32 vehicle_menu_step_2(Menu *m, u32 first, u32 second)   # try call:0x8008c7ac,0,0 a0:h26-26:-1..1 a1:0..65535 a2:0..255 M800e3124:-1..1
+main 80034cc8 s32 vehicle_choose_linked(const char *title)   # try loop
+main 80034d20 void track_list_draw(TrackList *l)   # try a0:w16-16:0..1 a0:w8-8:0..200
+main 80034e5c void track_list_lines(TrackList *l)   # try a0:w16-20:0..1 a0:w4-4:0..90
+main 80035048 s32 track_list_step(TrackList *l, u32 first, u32 second)   # try a1:0..65535 a0:w4-8:0..90 a0:w0-0:0..5
+main 800351b8 s8 track_list_run(s32 who, const char *title, s32 with_pictures)   # try loop
+main 80035304 s8 track_choose_linked(s32 leads, const char *title, s32 with_pictures)   # try loop
+main 80035368 s8 track_choose(const char *title)   # try loop
+main 80035390 s8 track_choose_plain(const char *title)   # try loop
+main 800353b8 s8 track_choose_both(s32 leads, const char *title)   # try loop
+main 800353d8 s8 track_choose_both_plain(s32 leads, const char *title)   # try loop
+main 80035400 void menu_colours_choose(void)   # try call:- b800e4567-800e4567:0..7
+main 80035448 void options_enable_card(s32 on)   # try call:1 a0:0..1
+main 80035534 s32 option_get(s32 n)   # try call:8 a0:8..13
+main 800355c0 void option_set(s32 n, s32 v)   # try call:8,1 a0:6..13
+main 8003562c void options_draw(OptionList *l)   # try a0:w4-4:0..1 a0:w12-12:0..400
+main 80035720 void options_lines(OptionList *l)   # try a0:w4-4:0..1 a0:w8-8:0..400
+main 80035a94 s32 options_step(OptionList *l, u32 first, u32 second)   # try a1:0..65535 a0:w4-4:0..1 a0:w8-12:0..400 a0:w24-24:2..2
+main 80035f24 void options_run(void)   # try loop
+main 80036480 s32 card_ask_format(void)   # try loop
+main 800364d4 void card_tell_format(void)   # try loop
+main 80036504 s32 card_save(s32 by_itself, s32 something_new)   # try loop
+main 80036768 void card_load(void)   # try loop
+main 80036830 void record_draw(const Record *r, s32 place, s32 y, s32 kind)   # try call:0x800e45c4,1,100,0 a1:0..1 a3:0..1 M8008c03c:-2146911216..-2146911216 M800e2f50:0x1f800300..0x1f800300 M1f80018c:0x1f800300..0x1f800300
+main 80036984 void records_draw(RecordsPage *p)   # try a0:b0-0:0..9 a0:b1-1:0..2
+main 80036cb0 s32 records_step(RecordsPage *p, u32 first, u32 second)   # try call:0x800e2ec0,0,0 a0:b0-0:0..9 a0:b1-1:0..2 a1:0..255 b800e4575-800e4575:1..10
+main 80036db8 void records_run(s32 track, s32 kind)   # try loop
+# parts of menu_down, menu_up, title_step, option_set (never called): 80032e4c 80032e7c 80032ed8 80032f08 80033e78 80033e94 80035600 8003560c 80035618
+main 800326f4 void menu_pads_start(MenuPads *p, s32 who)   # try loop
+main 8003285c void menu_pad_step(MenuPad *p, s32 port)   # try a0:b8-11:1..1 a0:w4-4:0..65535
+main 80032aac void menu_pads_step(MenuPads *p, s32 who)   # try loop
+# parts of menu_pads_start: 800326c0
+main 800526c0 void area_start(DrawArea *a, s32 slot_count, u32 *slots, const s16 *box)
+main 80054980 void view_plain_use(void)
+main 800546d4 void area_screen(DrawArea *a, s32 lens, s32 tall, s32 nearest, s32 farthest)
+main 800527d0 void packets_start(u32 *room)
+main 800527e0 void area_order_start(DrawArea *a)   # try loop
+main 80020540 s32 car_put(Car *car, s32 across, s32 distance, s32 y)   # try call:0x800dc210,0,1000,100000 a1:-2000..2000 a2:-90000..400000 work:0-64
+main 80020e10 void item_sets_reset(void)   # try call:-
+main 80020e40 void cars_tune(void)   # try call:- M800dd218:0..4
+main 800209a8 void car_start(Car *car, s32 across, s32 distance, s32 engine_type, s32 type, s32 chased, s32 may_split, s32 missile_view)   # try call:0x800dc210,0,-1500,8,2,0,1,0 M800dd218:0..4 a0:b1-1:-1..1 a2:-2000..1000 a4:0..8 a6:0..1 work:0-64
+main 8002c2c0 void goodies_message_draw(void *unused)   # try loop
+main 8002c320 s32 goodies_message_step(s32 *time, u32 first, u32 second)   # try loop
+main 8002c358 void goodies_open(void)   # try loop
+main 8002c470 s32 points_place(s32 vehicle, const u8 *points)   # try call:2,0x8008c148 a0:0..7
+main 8002c4f8 void championship_run(void)   # try loop
+main 8002c850 s32 race_menu_step(Menu *m, u32 first, u32 second)   # try loop
+main 8002c908 s32 single_menu_run(s32 track, s32 vehicle)   # try loop
+main 8002c9c0 void race_line_up(s32 vehicle)   # try a0:0..7 M800dd218:0..4 b800e4574-800e4574:0..1 work:0-64
+main 8002cc84 void single_replay(s32 vehicle, s32 track)   # try loop
+main 8002ccdc void single_race_menu(s32 track, s32 vehicle)   # try loop
+main 8002cf7c void single_race_run(void)   # try loop
+main 8002d030 s32 time_menu_step(Menu *m, u32 first, u32 second)   # try loop
+main 8002d110 s32 time_menu_run(s32 track, s32 vehicle)   # try loop
+main 8002d1d0 void time_line_up(s32 vehicle, s32 ghost)   # try call:0,1 a0:0..7 a1:-1..7 work:0-64
+main 8002d2b0 void time_replay(s32 vehicle, s32 track)   # try loop
+main 8002d30c void time_attack_menu(s32 track, s32 vehicle)   # try loop
+main 8002d704 void time_attack_run(void)   # try loop
+main 8002d790 s32 free_menu_step(Menu *m, u32 first, u32 second)   # try loop
+main 8002d848 s32 free_menu_run(s32 track, s32 vehicle)   # try loop
+main 8002d900 void free_line_up(s32 vehicle)   # try call:0 a0:0..7 work:0-64
+main 8002d974 void free_replay(s32 vehicle, s32 track)   # try loop
+main 8002d9ec void free_run_menu(s32 track, s32 vehicle)   # try loop
+main 8002dc60 void free_run_run(void)   # try loop
+main 8002dcf0 void battle_option_get(Menu *m)   # try call:0x8008c3a0 a0:w0-0:1..5 b800e2f62-800e2f62:0..1
+main 8002ddbc void battle_option_set(Menu *m)   # try call:0x8008c3a0 a0:w0-0:1..5 b800e2f62-800e2f62:0..1 a0:w28-28:0..9
+main 8002de88 void battle_option_less(Menu *m)   # try call:0x8008c3a0 a0:w0-0:1..5 b800e2f60-800e2f64:0..3 b800e2f62-800e2f62:0..1
+main 8002df94 void battle_option_more(Menu *m)   # try call:0x8008c3a0 a0:w0-0:1..5 b800e2f60-800e2f64:0..31 b800e2f62-800e2f62:0..1
+main 8002e0a4 void battle_options_draw(Menu *m)   # try call:0x8008c3a0 a0:w0-0:1..5 a0:h26-26:0..1 M800e2f60:0x02000201..0x02000201 M800e2f60:~1 b800e2f63-800e2f64:1..31 b800e2f62-800e2f62:0..1 work:0-64
+main 8002e468 s32 battle_options_step(Menu *m, u32 first, u32 second)   # try call:0x8008c3a0,0,0 a0:w0-0:1..5 a0:h26-26:0..1 a1:0..65535 a2:0..255 M800e2f60:0x02000201..0x02000201 b800e2f62-800e2f62:0..1
+main 8002e568 void battle_options_run(void)   # try loop
+main 8002e5a8 s32 words_equal(const u8 *a, const u8 *b)   # try call:0x80085238,0x80085240 a0:+16
+main 8002e65c s32 connect_step(Connecting *c, u32 first, u32 second)   # try loop
+main 8002e85c void connect_draw(Connecting *c)   # try loop
+main 8002e960 s32 battle_connect(void)   # try loop
+main 8002ea40 s32 battle_menu_run(s32 track, s32 mine, s32 theirs)   # try loop
+main 8002eb7c void battle_line_up(s32 leads, s32 mine, s32 theirs, const BattleSettings *b, s32 their_view)   # try call:1,0,1,0x800e2f60,0 a0:0..1 a1:0..7 a2:0..7 a3:b0-4:0..3 a4:0..1 work:0-64
+main 8002ed74 void battle_replay(s32 leads, s32 track, s32 mine, s32 theirs, const BattleSettings *b, s32 their_view)   # try loop
+main 8002ee0c void battle_menu(s32 leads, s32 track, s32 mine, s32 their_view)   # try loop
+main 8002f0bc s32 battle_run(void)   # try loop
+# parts of the battle options and of words_equal: 8002c338 8002c34c 8002dd3c 8002dd50 8002dd64 8002dd78 8002dd9c 8002dda8 8002de08 8002de1c 8002de30 8002de44 8002de68 8002de74 8002ded4 8002def4 8002df14 8002df34 8002df58 8002df74 8002dfe0 8002e000 8002e024 8002e044 8002e068 8002e084 8002e5c4 8002e5e0 8002e600 8002e61c 8002e638 8002e654
+main 80050300 void *memory_copy(void *to, const void *from, s32 size)   # try call:0x800aa210,0x80089bcc,180
+# memory cards, videos
+main 800502e0 s32 text_length(const char *text)
+main 800401f0 u32 check_sum(const u8 *p, s32 size)   # try call:0x800aa210,200 a1:1..900
+main 80040360 s32 save_create(void)   # try loop
+main 800403c0 s32 save_file_read(void *to, s32 from, s32 size)   # try loop
+main 80040400 s32 save_file_write(const void *data, s32 to, s32 size)   # try loop
+main 80040440 s32 save_is_missing(void)   # try loop
+main 80040468 void settings_reset(s32 all)   # try call:0
+main 800406f0 s32 save_write(void)   # try loop
+main 80040914 s32 save_read(void)   # try loop
+main 800409e4 s32 folder_room_read(void *to, s32 from, s32 size)   # try call:0x800aa210,512,128 a1:0..9000
+main 80040a0c s32 folder_read(VideoFolder *f)   # try loop
+main 80040ac0 s32 folder_count(const VideoFolder *f)   # try a0:w16-16:0..1000 a0:b20-1019:0..99
+main 80040ba8 s32 folder_write(VideoFolder *f)   # try loop
+main 80040cec s32 piece_read(void *to, s32 n)   # try loop
+main 80040d5c s32 piece_write(const void *data, s32 n)   # try loop
+main 80040da4 void folder_forget(VideoFolder *f, s32 video)   # try a0:w16-16:0..1000 a0:b20-1019:0..3 a1:0..4
+main 80040dfc s32 folder_file_create(s32 blocks)   # try loop
+main 80040e64 void folder_start(VideoFolder *f, s32 blocks)   # try a1:1..15
+main 80040eb0 s32 folder_is_missing(void)   # try loop
+main 80040edc s32 folder_create(s32 blocks)   # try loop
+main 80040f20 s32 folder_delete(void)   # try loop
+main 80040f4c s32 folder_resize(u8 *room, s32 blocks, Progress progress)   # try loop
+main 8004118c s32 video_list_read(VideoList *l)   # try loop
+main 8004132c s32 video_read(Video *v, s32 n)   # try loop
+main 80041430 s32 video_write(Video *v, s32 n)   # try loop
+main 800415a4 s32 video_erase(s32 n)   # try loop
+main 8002f280 void blocks_draw(BlocksQuestion *q)   # try a0:h0-0:1..15 a0:h2-2:1..15
+main 8002f3d8 s32 blocks_step(BlocksQuestion *q, u32 first, u32 second)   # try a0:h0-0:1..15 a0:h2-2:1..15 a1:0..65535 a2:0..65535
+main 8002f4a4 s32 blocks_ask(s32 first, s32 in_use, s32 *blocks)   # try loop
+main 8002f5ac s32 any_place(const VideoEntry *e)
+main 8002f5b8 s32 any_video(const VideoEntry *e)   # try a0:w0-0:-1..3
+main 8002f5d8 s32 ghost_video(const VideoEntry *e)   # try a0:w0-0:-1..3 a0:b4-4:0..11 a0:b6-6:253..255 M800e2f70:0..11
+main 8002f62c s32 race_video(const VideoEntry *e)   # try a0:w0-0:-1..3 a0:b4-4:0..11
+main 8002f670 s32 folder_make(s32 ask)   # try loop
+main 8002f894 s32 videos_delete(void)   # try loop
+main 8002f9d8 void folder_progress(s32 left, s32 all)   # try loop
+main 8002fad0 s32 folder_enlarge(void)   # try loop
+main 8002fc14 void video_tell_saving(void)   # try loop
+main 8002fc44 void video_tell_loading(void)   # try loop
+main 8002fc74 void video_tell_no_folder(void)   # try loop
+main 8002fcac void video_save_run(void)   # try loop
+main 8002ff38 s32 video_load_run(Video *v, s32 track, s32 from_disc)   # try loop
+main 8003008c s32 video_show(s32 n)   # try loop
+main 80030344 void theater_enable(s32 result, s32 on)   # try a0:-3..7 a1:0..1
+main 80030388 void theater_disable_all(void)
+main 800303d8 void theater_look(void)   # try loop
+main 800304d0 s32 theater_step(Menu *m, u32 first, u32 second)   # try loop
+main 800305c0 void theater_run(void)   # try loop
+main 800309d0 void video_list_draw(VideoPicker *p)
+main 80030aac void video_list_lines(VideoPicker *p)   # try a0:w4-4:0..99 a0:w120-120:0..500
+main 80030f24 s32 video_list_step(VideoPicker *p, u32 first, u32 second)   # try a0:w4-4:0..20 a0:w120-120:0..500 a0:w124-124:0..500 a1:0..65535 a2:0..65535 M8008e634:-1..0
+main 80031118 s32 video_choose(s32 what_for, VideoList *l, VideoTest fits)   # try loop
+main 80031270 void key_frame_draw(s32 x, s32 y)   # try a0:0..300 a1:0..200
+main 80031300 void name_draw(NameEditor *e)   # try a0:w0-0:0..16 a0:w4-4:0..111 a0:b8-23:32..126
+main 800315f8 s32 name_step(NameEditor *e, u32 first, u32 second)   # try a0:w0-0:0..16 a0:w4-4:0..111 a0:b8-23:32..126 a1:0..65535 a2:0..65535
+main 80031888 s32 name_edit(char *name)   # try loop
+main 800515cc char *card_device(char *to, s32 port)   # try a1:0..31
+main 8005160c char *card_file_name(char *to, s32 port, const char *name)   # try a1:0..31
+main 80051954 s32 card_format(s32 port)   # try loop
+main 800519bc s32 card_head_make(u8 *to, s32 icon, s32 blocks, const char *title, const u8 *colours, const u8 *pictures)   # try a1:16..19
+main 80051a78 s32 card_file_create(void *room, s32 port, const char *name, s32 icon, s32 blocks, const char *title, const u8 *colours, const u8 *pictures)   # try loop
+main 80051ebc s32 card_file_missing(s32 port, const char *name)   # try loop
+main 80051b78 s32 card_file_delete(s32 port, const char *name)   # try loop
+main 80051c0c s32 card_file_read(s32 port, const char *name, void *to, s32 from, s32 size)   # try loop
+main 80051d24 s32 card_file_write(s32 port, const char *name, const void *data, s32 to, s32 size)   # try loop
+main 80051e3c s32 card_file_title(s32 port, const char *name, const char *title)   # try loop
+main 80051834 s32 card_blocks_free(s32 port)   # try loop
+main 80031910 s32 other_file_head(s32 port, const char *name, void *to)   # try loop
+main 80031a18 s32 other_file_delete(s32 port, const char *name)   # try loop
+main 80031ab8 u32 letter_shifted(u32 jis)   # try call:0x2341 a0:8481..32382
+main 80031b54 void card_title_draw(CardFile *f, s32 n)   # try loop
+main 80031e74 s32 is_own_file(const char *name)
+main 80031eb4 s32 card_files_read(s32 port, CardFiles *l)   # try loop
+main 800320f8 void card_files_draw(CardFiles *l)   # try a0:w1504-1504:0..15 a0:w1508-1508:0..15 a0:w1512-1512:0..15
+main 8003220c void card_files_lines(CardFiles *l)   # try a0:w1500-1500:0..5 a0:w1516-1516:0..200
+main 80032390 s32 card_files_step(CardFiles *l, u32 first, u32 second)   # try a0:w1500-1500:0..5 a0:w1516-1516:0..200 a0:w1520-1520:0..200 a1:0..65535 a2:0..65535
+main 800324e4 s32 card_files_delete(s32 port)   # try loop
+# the race, recordings
+main 80014380 void bit_write(s32 who, s32 bit)   # try a1:0..1
+main 8001443c void bits_finish(s32 who)
+main 800144dc void number_write(s32 who, u32 n)   # try a1:0..90000
+main 80014598 void press_write(s32 who, u32 what)   # try a1:0..90000
+main 800145d8 void recording_finish(s32 who)
+main 80014650 s32 bit_read(s32 who)
+main 800146d0 s32 number_read(s32 who)
+main 80014758 s32 press_read(s32 who)
+main 80014790 void record_step(s32 player)   # try call:0
+main 80014860 void playback_step(s32 player, s32 who)   # try call:0,0 a1:0..1
+main 80014968 void recording_start(s32 who)
+main 800149c4 void playback_start(s32 who)
+main 80014a24 Video *recordings_place(u8 *room, u32 size, u32 race)   # try a1:0..90000 a2:0..5
+main 80014b00 void ghost_keep(void)
+main 80014b64 Video *video_get(s32 who)   # try call:0
+main 80014ba4 void video_use(Video *v, s32 who)
+main 80014c60 void video_note(s32 who, s32 track, s32 vehicle, s32 kind, s32 time)   # try a1:0..11 a2:0..7 a3:-2..4 b800e4574-800e4574:0..1 b800e4559-800e4559:0..1
+main 80014d80 s32 pad_pressure(s32 port, u32 held, s32 button)   # try call:0,64,64 a1:0..255 a2:0..200 b800e61c1-800e61c1:32..65 m800e61c2-800e61c7:0..255
+main 80014e68 void player_read(s32 player, s32 port)   # try b800e61c1-800e61c1:32..65 m800e61c2-800e61c7:0..255 m800e4584-800e459d:0..255
+main 800151ac void players_start(s32 again)   # try loop
+main 80015344 void players_begin(s32 how)   # try loop
+main 8001536c void players_end(void)   # try loop
+main 800153e4 void players_step(void)   # try loop
+main 800155c0 void players_pause(void)   # try loop
+main 800155fc void players_go_on(void)   # try loop
+main 80015670 void player_look_set(s32 player, s32 look)   # try a0:-1..3
+main 800156a0 void nobody_clear(void)
+main 800156d0 void nobody_gas(s32 gas)
+main 800164b0 void view_shape_set(s32 lens, s32 lens_high, s32 near_side, s32 far_side)   # try a0:300..1500 a1:300..1500
+main 80027650 s32 shot_kind(void)
+main 80027684 s32 race_loop(s32 kind, s32 how, s32 track)   # try loop
+main 80027fe8 void shade_draw(u32 colour, s32 left, s32 top, s32 right, s32 bottom)
+main 80028074 s32 pause_run(s32 kind)   # try loop
+# controller settings, goodies, demo
+main 8003fc70 void run_unpack(u8 *to, const u8 *from)
+main 800402a4 u32 crc16(const u8 *p, s32 size)
+main 8004d0e4 void pad_digital_draw(PadButtons *b)   # try a0:w4-4:0..8 a0:h12-24:0..32
+main 8004d5ac s32 pad_digital_step(PadButtons *b, u32 first, u32 second)   # try a0:w4-4:0..8 a1:0..65535 a2:0..65535 b800e61c1-800e61c1:64..96
+main 8004d854 void pads_buttons(void)   # try loop
+main 8004d9a0 s32 stick_steer(s32 v)   # try a0:0..255 M8008eb70:0..64
+main 8004dbbc void colour_bar_draw(s32 x, s32 y, s32 w, s32 h, u32 a, u32 b, u32 c)   # try a0:0..200 a2:0..200
+main 8004ddd8 s32 pad_feel_step(PadFeel *f, u32 first, u32 second)   # try a0:w4-4:0..6 a1:0..65535 a2:0..65535 b800e61c1-800e61c1:32..65 m800e61c2-800e61c7:0..255
+main 8004dfc8 void pad_feel_draw(PadFeel *f)   # try a0:w4-4:0..6 a0:w12-12:-2048..2048
+main 8004e1c4 s32 pad_feel_run(void)   # try loop
+main 8004e224 s32 pad_middle_step(PadMiddle *m, u32 first, u32 second)   # try a0:b1-2:0..1 a0:w4-8:0..255 a1:0..65535 a2:0..65535 b800e61c1-800e61c1:32..65 m800e61c2-800e61c7:0..255
+main 8004e4c8 void pad_middle_draw(PadMiddle *m)   # try a0:b1-2:0..1 a0:w12-12:-2048..2048
+main 8004e6b4 s32 pad_middle_run(void)   # try loop
+main 8004e7b8 void pad_analog_draw(PadButtons *b)   # try a0:w4-4:0..7 a0:h12-22:0..32 M8008eb70:34..35
+main 8004ebf0 s32 pad_analog_step(PadButtons *b, u32 first, u32 second)   # try a0:w4-4:0..7 a1:0..65535 a2:0..65535 b800e61c1-800e61c1:32..65
+main 8004eea8 s32 pad_analog_buttons(void)   # try loop
+main 8004ef88 void pad_menu_draw(PadMenu *m)   # try a0:w4-4:0..3
+main 8004f16c s32 pad_menu_step(PadMenu *m, u32 first, u32 second)   # try a0:w4-4:0..3 a0:w12-24:-1100..1100 a1:0..65535 a2:0..65535 b800e61c1-800e61c1:32..65
+main 8004f374 void pads_analog(void)   # try loop
+main 8004f5cc s32 pad_code_check(const u8 *code, s32 size)
+main 8004f688 void pad_code_draw(PadCode *c)   # try a0:w0-4:0..32 a0:b8-71:32..90
+main 8004f940 s32 pad_code_step(PadCode *c, u32 first, u32 second)   # try a0:w0-0:0..64 a0:w4-4:0..31 a0:b8-71:32..65 a1:0..65535 a2:0..65535
+main 8004fba0 void pads_secret(void)   # try loop
+main 8004fd44 void pads_custom_start(void)
+main 8005c954 void pad_type_set(const PadType *t)
+main 8004c7f0 void goodies_draw(Menu *m)   # try a0:w0-0:0..7 a0:w28-28:0..65535 m800e4574-800e4578:0..10
+main 8004c97c s32 goodies_step(Menu *m, u32 first, u32 second)   # try loop
+main 8004cf70 void tracks_open_all(void)
+main 8004cde8 void goodies_run(void)   # try loop
+main 8004fdf0 s32 is_demo(void)
+main 8004fe00 s32 demo_show(s32 n)   # try loop
+main 80050098 s32 demo_run(void)   # try loop
+main 80044720 s32 star_random(s32 a, s32 b)
+main 80044760 void corners_shade_draw(u32 kind, u32 a, u32 b, u32 c)
+main 800447e8 void night_star_draw(const Star *s)   # try a0:h12-17:-1200..1200 a0:b24-24:1..255
+main 8004493c s32 night_star_step(Star *s)   # try a0:w4-4:0..2
+main 8004498c void night_star_begin(Star *s)
+main 80044a70 void *name_letters_load(void)   # try loop
+main 80044adc void name_letters_drop(void)
+main 80044af0 void name_letter_draw(s32 letter, s32 quick)   # try a1:0..2 a0:32..91
+main 80044b40 void stars_start(s32 with_letters)   # try loop
+main 80044c14 void stars_step(void)
+main 80044c80 void stars_draw(void)
+main 80044d50 void name_entry_clear(NameEntry *e)
+main 80044d74 void name_add(NameEntry *e, s32 letter)   # try a0:w20-20:0..3
+main 80044db4 void name_erase(NameEntry *e)   # try a0:w20-20:0..3
+main 80044dd0 void name_go_to_end(NameEntry *e)   # try a0:w4-4:0..31
+main 80044e5c void name_wheel_draw(s32 turn, s32 distance, s32 moving)   # try a0:-16000..16000 a2:0..1
+main 80045064 void name_letters_draw(const char *name, s32 count, s32 tilt)   # try a1:0..3
+main 80045150 s32 name_turn_right(NameEntry *e, s32 speed)
+main 80045184 s32 name_turn_left(NameEntry *e, s32 speed)
+main 800451b8 void name_entry_draw(NameEntry *e)   # try a0:w0-0:0..2 a0:w16-16:0..10 a0:w20-20:0..3 a0:w40-40:0..31
+main 80045478 s32 name_entry_step(NameEntry *e, u32 first, u32 second)   # try a0:w4-4:0..31 a0:w16-16:0..10 a0:w20-20:0..3 a0:w28-28:0..1 a1:0..65535 a2:0..65535
+main 8004582c void name_enter(char *to, s32 what)   # try loop
+main 800458b0 void pool_start(SparkPool *p, void *room, u32 room_size, u32 size, SparkStep step, SparkDraw draw)
+main 80045964 Spark *spark_take(SparkPool *p)
+main 800459fc void pool_draw(SparkPool *p)
+main 80045a5c void pool_step(SparkPool *p)
+main 80045b20 s32 firework_random(s32 a, s32 b)
+main 80045b60 void firework_direction(s8 *to, s32 size)
+main 80045c40 void firework_directions(s8 *to, s32 count)
+main 80045d0c s32 firework_step(Firework *f)   # try a0:b27-27:-1..8 a0:h22-24:0..3
+main 80046230 void firework_draw(const Firework *f)   # try a0:b27-27:-1..8
+main 800460f4 void fireworks_step(SparkPool *p)
+main 800463bc void fireworks_draw(SparkPool *p)
+main 80046414 void fireworks_start(SparkPool *p, s8 *room, s32 room_size)
+main 80046490 void race_results(s32 track, s32 vehicle, s32 kind, s32 *what_new, s32 again)   # try loop
+main 8004691c s32 race_place(s32 player)   # try a0:-1..3
+main 800469cc void race_points(u8 *points)   # try M80089064:0..8
+main 80046a98 void points_sort(u8 *order, const u8 *points, s32 mine)   # try a1:b0-7:0..12 a2:0..7
+main 80046b90 void times_draw_page(TimesPage *p)   # try a0:b2-2:-1..4 a0:b3-3:-1..4 M800dd730:0..2000
+main 80046f10 s32 times_step(TimesPage *p, u32 first, u32 second)   # try a1:0..255 a2:0..255
+main 80046f8c void times_show(s32 track, s32 vehicle, s32 kind, s32 place)   # try loop
+main 80047000 void stage_load(s32 which)   # try loop
+main 800470f0 void stage_drop(void)
+main 8004713c void swing_start(s32 n, s32 angle, s32 wait)
+main 80047170 void swings_step(void)   # try m800e5418-800e541b:0..2
+main 8004722c s32 stage_step(void *unused, u32 first, u32 second)   # try b800e53f3-800e53f4:0..8 m800e53f6-800e53f7:0..1 a1:0..255 a2:0..255 M800e53fc:0x800dd200..0x800dd200 M800e5400:0x800dd208..0x800dd208
+main 800475fc void stage_part_turn(s32 part)   # try a0:-1..6
+main 800476a8 void stage_draw(void *unused)   # try work:0-384 work:452-508 b800e53f3-800e53f4:0..8 M800e4574:0..1 b800e5408-800e540f:0..12 M800e5404:0x8008795c..0x8008795c
+main 800479a8 void stage_winner(s32 vehicle, s32 place)   # try loop
+main 80047a60 void stage_loser(s32 vehicle, s32 place)   # try loop
+main 80047ae4 void place_show(s32 vehicle, s32 place)   # try loop
+main 80047b70 void standings_show(s32 vehicle, s32 place, const u8 *now, const u8 *before)   # try loop
+main 80047c20 void podium_load(Podium *p)   # try loop
+main 80047d10 void podium_camera(Podium *p)   # try a0:w8-8:0..300 a0:w20-20:0..1
+main 8004805c s32 podium_step(Podium *p, u32 first, u32 second)   # try a0:w12-12:-1..2 a0:w16-16:0..1 a1:0..255 a2:0..255
+main 80048108 void podium_draw(Podium *p)   # try work:0-384 work:452-508 a0:b56-63:0..7
+main 800482e4 void cup_lost(const u8 *points, s32 place, s32 vehicle)   # try loop
+main 80043220 void movie_set(Movie *m, s32 w, s32 h, s32 fine)   # try loop
+main 800432e8 s32 movie_rooms(Movie *m, u8 *room, s32 size)   # try a2:0..4096
+main 8004335c void movie_start(Movie *m, void *ring, u32 ring_size, const u8 *time)   # try loop
+main 8004342c void movie_stop(void)   # try loop
+main 80043464 void movie_strip(void)   # try loop
+main 80043510 void movie_strip_fine(void)   # try loop
+main 800435d0 s32 movie_next(const s16 *at, s32 show)   # try loop
+main 800437e0 void still_show(const u32 *data)   # try loop
+main 800438d8 void cup_track_show(s32 track)   # try loop
+main 80043940 void opening_find(void)   # try loop
+main 80043968 s32 opening_run(void)   # try loop
+main 80043bd8 void opening_cars_place(s32 order, s32 distance, s32 how)   # try a0:0..4 a2:0..2 work:0-64
+main 80043d98 s32 opening_shot_move(void)   # try m800e537a-800e537a:0..60 m800e53a4-800e53a5:0..3
+main 80044040 void opening_shot_begin(s32 which, s32 length, s32 how)   # try a0:-1..7 a2:0..3 work:0-24
+main 80044130 s32 opening_scene(s32 n)   # try loop
+main 8004427c void opening_shot_step(void)
+main 80044320 void opening_gas_start(void)
+main 80044344 void opening_gas_step(void)
+main 800443a4 s32 opening_scene_play(s32 pictures, s32 nearest, s32 farthest, s32 lens)   # try loop
+main 800483a8 void cup_won(const u8 *points, s32 vehicle)   # try loop
+main 800485e0 void cup_over(s32 vehicle)   # try loop
+main 800487c8 void cup_movies_find(void)   # try loop
+main 800488a0 void ending_find(void)   # try loop
+main 800488c8 void credits_fade_make(u8 *light, s32 n)   # try a1:8..190
+main 80048b0c void credits_cover(s32 x, s32 y, s32 w, s32 h)   # try a0:-400..400 a1:-300..300
+main 80048ba0 s32 credits_rights(DrawArea *a)   # try loop
+main 80048cf8 s32 credits_staff(DrawArea *a)   # try loop
+main 80048f20 void credits_run(void)   # try loop
+main 80010934 void *squares_prepare(u32 *p)
+main 800109f8 void *trees_prepare(u32 *p)
+main 80010a68 void *places_prepare(u32 *p)
+main 80010b30 void *flares_prepare(u32 *p)
+main 80010bf4 void images_load(const u32 *file)   # try loop
+main 80010c90 void car_models_prepare(u8 *at)
+main 80010dd4 void vehicle_load(s32 vehicle)   # try loop
+main 80010e28 void cup_files_load(void)   # try loop
+main 80010e6c void common_load(void)   # try loop
+main 80010f10 void *track_load(const char *file, s32 track, s32 kind)   # try loop
+main 8001f210 void levels_from_track(void)
+main 80042f40 void big_letters_set(Model *m)
+main 80043130 void loading_set(s32 x, s32 y)
+main 800430c0 void loading_step(void)   # try loop
+main 8004317c void loading_show(void)   # try loop
+main 800431e4 void loading_hide(void)   # try loop
+main 8001dbd0 u8 *disc_time(s32 sector, u8 *time)   # try a0:0..300000 a0:0..400
+main 8001dcb8 s32 disc_sector(const u8 *time)   # try a0:b0-2:0..153
+main 8001dd58 s32 disc_time_compare(const u8 *a, const u8 *b)   # try a0:b0-2:0..9 a1:b0-2:0..9
+main 8001dda8 void music_soften(void)   # try loop
+main 8001de38 void disc_seek_wait(void)   # try loop
+main 8001de94 void music_end(void)   # try loop
+main 8001df04 s32 disc_load(void *to, s32 sector, s32 sectors)   # try loop
+main 8001df98 s32 disc_where(const char *name)   # try loop
+main 8001e070 void disc_seek(s32 sector)   # try loop
+main 8001e0a8 s32 is_music_playing(void)   # try M800dd7e0:0..4
+main 8001e0cc void music_begin(s32 sector, s32 channel, s32 length, s32 volume, s32 again)   # try loop
+main 8001e1f0 void music_insert(s32 sector, s32 channel, s32 length, s32 volume, s32 go_back)   # try loop
+main 8001e2a0 void music_stop(void)   # try loop
+main 8001e2c0 void music_pause(void)   # try loop
+main 8001e314 void music_go_on(void)   # try loop
+main 8001e390 void music_step(s32 pictures)   # try loop
+main 8001e6a0 s32 name_compare(const char *a, const char *b, s32 n)   # try a2:0..20
+main 8001e6ec s32 file_find(const char *name, s32 *sector, s32 *size)   # try a0:b0-12:97..122
+main 8001e858 void file_list_load(const char *name)   # try loop
+main 8001e898 s32 file_load_plain(void *to, const char *name)   # try loop
+main 8001e9e8 s32 file_load(void *to, const char *name)   # try loop
+main 8001ea90 void screens_make(s32 kind)   # try a0:0..3
+main 8001eb14 void screens_make_normal(void)
+main 8001eb34 void screen_start(void)   # try loop
+main 8001ebdc void screen_timing(s32 pictures, s32 fine)   # try a0:0..5 a1:0..1
+main 8001ec34 void screen_timing_now(s32 pictures, s32 fine)   # try a0:0..5 a1:0..1
+main 8001ec8c void screen_swap(void)   # try loop
+main 8001edc4 void screen_finish(void)   # try loop
+main 8001edec void screen_copy(void)   # try loop
+main 8001ee74 const s16 *screen_hidden(void)
+main 8001ee9c u8 screen_both_draw(void)   # try loop
+main 8001ef80 s32 is_screen_fine(void)
+main 8001efa8 void screen_darken(s32 speed)   # try loop
+main 800522f8 s32 display_make(Display *d, s32 kind, s32 x, s32 y)   # try a1:-2..26 M8008ec70:0..1
+main 8005246c u32 ticks_now(void)   # try loop
+main 800524f4 void wait_picture(void)   # try loop
+main 80052540 void wait_pictures(s32 pictures)   # try loop
+main 80052584 s32 frames_shown(void)   # try loop
+main 80052ad0 void drawing_wait(void)   # try loop
+main 80052af0 void area_send(DrawArea *a)   # try loop
+main 80052190 void picture_load(const u32 *file)   # try loop
+main 800545a0 void image_send(s16 x, s16 y, s16 w, s16 h, const void *data)   # try loop
+main 80053c50 void display_dark(s32 dark)   # try loop
+main 80053c70 void display_show(const s16 *display)   # try loop
+main 80053ca0 void display_fill(const s16 *display, s32 r, s32 g, s32 b)   # try loop
+main 80053d30 void picture_copy(s32 x, s32 y, s32 w, s32 h, s32 to_x, s32 to_y)   # try loop
+main 80053dc0 void packets_send(const u32 *packet)   # try loop
+main 80023be0 void vehicle_sounds_load(s32 vehicle, void *room)   # try loop
+main 80023c20 void music_find(void)   # try loop
+main 80023cf0 void music_piece(s32 n, s32 *volume, s32 *sector, s32 *length, s32 *channel, s32 *again, s32 *is_music)   # try a0:0..71 m80089cc0-80089cc1:0..256
+main 80023e74 void music_play(s32 n)   # try loop
+main 80023ef4 void music_fade(s32 n, s32 how)   # try loop
+main 80023f78 void sounds_stop(void)   # try loop
+main 80023fa8 void sounds_start(s32 unused)   # try loop
+main 80024078 void sounds_finish(void)   # try loop
+main 800240b0 void play_sound(s32 n)
+main 800240f0 void play_sound_of(s32 n, s32 car)
+main 80024174 void engine_sound(const Car *car)
+main 8002427c void engine_stop(void)   # try loop
+main 800242b0 void keep_between(s32 *v, s32 least, s32 most)   # try a1:-20..5 a2:6..30 a0:w0-0:-40..40
+main 800242e4 void sound_balance_set(s32 v)   # try a0:-3..13
+main 80024358 void main_volume_same(s16 v)
+main 80024390 void main_volume_set(s32 right, s32 left)
+main 800244ac void disc_sound_set(s32 source, s32 what, s32 on)
+main 80024540 void disc_sound_volume(s32 source, s32 left, s32 right)
+main 8001f30c void car_size(s32 type)   # try a0:0..8
+main 8001f7a8 void car_tune(s32 type)   # try a0:0..8 M800dd218:0..4
+main 8004bfb0 void near_sort(s32 n)   # try work:32-1024
+main 8004c158 void near_find(s32 own)   # try a0:-1..7
+main 8004c334 void heard_place(HeardCar *h, s32 car)   # try a1:0..7
+main 8004c5a0 void car_sounds_step(const Position *from, s32 speed_x, s32 speed_z, s32 car)
+main 8004c684 void car_sounds_clear(void)
+main 80010530 void game_run(void)   # try loop
+main 80010780 void picture_show(const Picture *p)   # try loop
+main 80010848 void picture_file_show(const u32 *file)   # try loop
+main 8001087c void maker_show(void)   # try loop
+main 800108c8 void polys_load(void)   # try loop
+main 8001090c void polys_show(void)   # try loop
+main 80040664 void save_start(void)
+main 8003f610 u8 *part_unpack(const u16 *from, u8 *to, const u8 *end)
+main 8003f940 void unpack_sector_ready(s32 what, u8 *answer)   # try loop
+main 8003f9b8 void unpack_sector_in(void)   # try loop
+main 8003f9e4 const void *unpack_sector_wait(void)   # try loop
+main 8003fa48 void unpack_sector_done(void)   # try loop
+main 8003fa6c s32 unpack_from_disc(void *to, const u8 *time, s32 sectors)   # try loop
+main 8001e7e8 s32 program_head(ProgramHead *h, const u8 *file)   # try a1:b0-7:65..70
+main 8001e91c s32 program_load(ProgramHead *h, const char *name)   # try loop
+main 80025f00 void track_engine_load(const char *name)   # try loop
+main 8004cb28 void program_start(const char *file)   # try loop
+main 800504a0 void link_write(u8 who_for, const u8 *word)   # try loop
+main 8005057c void link_greet(const char *word)   # try loop
+main 800505d8 void link_received(void)   # try loop
+main 800506e4 void link_failed(void)   # try loop
+main 8005071c void link_start(const char *name)   # try loop
+main 80050868 void link_stop(void)   # try loop
+main 80050940 void link_step(void)   # try loop
+main 80050bc8 void link_restart(void)   # try loop
+main 80050c4c s32 link_state(void)   # try m8008ebc0-8008ebc1:0..65535
+main 80050c60 s32 link_say(const char *word)   # try loop
+main 80050cf8 s32 link_hear(u8 *word)   # try loop
+main 80050e88 void link_send(u32 v)   # try loop
+main 80050eec u32 link_receive(void)   # try loop
+main 80050fe8 s32 link_meet(const char *word)   # try loop
+main 80051108 u32 link_swap(u32 v)   # try loop
+main 8005123c s32 link_draw_lots(void)   # try loop
+main 80052450 void ticks_more(void)   # try loop
+main 800525c4 void picture_start(void)   # try loop
+main 80052674 void picture_stop(void)   # try loop
+main 8005c860 void pads_start(void)   # try loop
+main 8005c8a4 void pads_stop(void)   # try loop
+main 8005c9a0 s32 pad_maker(s32 port)   # try m800e61c0-800e61c1:0..1 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x8000..0x8000 m800e61c2-800e61c3:0..1 a0:0..0
+main 8005ca10 s32 pad_kind(s32 port)   # try m800e61c0-800e61c1:0..1 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x7300..0x7300 a0:0..0
+main 8005ca48 u32 pad_held(s32 port)   # try m800e61c0-800e61c1:0x2300..0x2300 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x7300..0x7300 a0:0..0 m800e61c2-800e61c9:0..65535
+main 8005cb9c s32 pad_axis(s32 port, s32 n)   # try m800e61c0-800e61c1:0x2300..0x2300 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x7300..0x7300 a0:0..0 a1:-2..9 m800e61c2-800e61c9:0..65535
+main 8005cc90 s32 pad_axis_kind(s32 port, s32 n)   # try m800e61c0-800e61c1:0x2300..0x2300 m800e61c0-800e61c1:0x4100..0x4100 m800e61c0-800e61c1:0x7300..0x7300 a0:0..0 a1:-2..9
+main 80050190 void card_watch(CardWatch *w, s32 port)
+main 8005019c s32 card_is_there(CardWatch *w)   # try loop
+main 800512c0 void card_start(const char *prefix)   # try loop
+main 800513ec void card_stop(void)   # try loop
+main 8005149c s32 card_answer(void)   # try loop
+main 8005153c s32 card_wait(void)   # try loop
+main 80051574 void card_forget(void)   # try loop
+main 800516ac s32 card_state(s32 port)   # try loop
+# parts of the controller settings and the goodies menu: 8004cf80 8004d04c 8004d088 8004da20 8004dd98 8004e728 8004e75c 8004f4e0 8004f4fc 8004f518 8004fb5c 8004c730 8004caec 8004cc44 8004ccd4
+main 80068960 void heap_free_add(Heap *h, HeapPiece *p)
+main 80068984 void heap_free_remove(Heap *h, HeapPiece *p)
+main 80068a4c s32 heap_fits(const HeapPiece *p, u32 size)   # try a1:0..5000
+main 800689d0 void heap_start(Heap *h, u8 *room, s32 size)   # try a1:~3 a2:32..9000
+main 80068b98 void heap_join(Heap *h, HeapPiece *p)
+main 80068af4 void heap_cut(Heap *h, HeapPiece *p, s32 size)   # try a2:32..400
+main 80068d18 void *heap_take(Heap *h, s32 size)   # try a1:0..6000
+main 80068c2c void heap_give(Heap *h, void *what)
+main 80069324 void sound_memory_start(void *room, s32 size)
+main 80069354 void *sound_take(s32 size)   # try a0:0..6000
+main 8006937c void sound_give(void *what)
+main 800673b0 void keys_send(void)   # try m800e66a8-800e66ac:0..0xffffff
+main 80067414 void keys_look(void)
+main 800674c8 void echo_voices_none(void)
+main 800674d4 void echo_voices_same(void)
+main 800674ec void echo_voices_send(void)   # try m800e66b0-800e66b8:0..0xffffff
+main 80067588 u32 echo_voice(s32 on, u32 voice)   # try a0:0..1 a1:0..0xffffff call:1,4
+main 800675d0 s32 key_state(u32 voice)   # try a0:0..0xffffff call:4
+main 80067690 void key_off(u32 voice)   # try a0:0..0xffffff call:4
+main 800676e4 void key_on(u32 voice)   # try a0:0..0xffffff call:4
+main 80067738 void voice_begin(VoiceSettings *s)
+main 800672ec u32 voice_free(void)   # try call:0 M800e6690:0x2020202..0x2020202 M800e6694:0x2020202..0x2020202 M800e6698:0x2020202..0x2020202 M800e669c:0x2020202..0x2020202 M800e66a0:0x2020202..0x2020202 M800e66a4:0x2020202..0x2020202 b800e6690-800e66a7:0..2
+main 8006874c void voices_kinds_set(void)
+main 80067fe0 void envelope_set(Envelope *e, s32 attack, s32 decay, s32 sustain, s32 release, s32 level)   # try a1:0..15
+main 80068054 Voice *voice_new(Voice *v)
+main 800681a8 void voice_clear(Voice *v)
+main 800681ec s32 voice_stop(Voice *v)
+main 8006823c s32 voice_off(Voice *v)
+main 8006827c s32 voice_let_go(Voice *v)
+main 800682d4 s32 voice_begin_sample(Voice *v, const Envelope *e)   # try b800e6690-800e66a7:0..3
+main 800683c4 s32 voice_note(Voice *v, s32 up)   # try a1:-20000..20000
+main 80068400 s32 voice_pitch(Voice *v, s32 pitch)   # try a1:-20000..20000
+main 800684a8 s32 voice_sides(Voice *v, s32 left, s32 right)   # try a1:-32768..32767 a2:-32768..32767
+main 80068444 s32 voice_volume(Voice *v, s32 volume)   # try a1:-32768..32767
+main 8006850c s32 voice_volumes(Voice *v, const s16 *both)   # try a1:h0-2:-32768..32767
+main 800685b8 void voice_sample(Voice *v, const SoundSample *s)
+main 800685d4 void voice_echo(Voice *v, s32 on)   # try a1:0..1
+main 80068620 void voice_send(Voice *v)
+main 80068668 void voice_level_changed(Voice *v)
+main 800686e8 s32 voice_over(const Voice *v)
+main 80068720 u32 voice_channel(const Voice *v)
+main 800687bc s32 voice_glide_to(Voice *v, const s16 *both)
+main 80068824 s32 voice_glide_start(Voice *v, s32 volume)   # try a1:-32768..32767
+main 80068864 s32 voice_glide(Voice *v)   # try a0:h116-122:-32768..32767
+main 800694cc s32 voice_end(Voice *v)
+main 8006955c s32 voice_cut(Voice *v)
+main 800694f4 void voice_give(Voice *v, s32 number, VoiceStep step, s32 who, s32 importance)
+main 80069518 void voice_give_child(Voice *v, s32 number, VoiceStep step, s32 who, s32 importance, Voice *parent)
+main 80069540 void voice_told_by(Voice *v, VoiceTold told)
+main 80069548 void voice_child(Voice *v, Voice *child)
+main 80069550 s32 voice_number(const Voice *v)
+main 80066a70 s32 player_place(SoundPlayer *p, s32 importance)   # try a1:-1..120
+main 800671ac void player_scripts(SoundPlayer *p, u32 *scripts)
+main 8006872c void player_is(void *unused, SoundPlayer *p)
+main 80066b24 SoundPlayer *player_new(SoundPlayer *p)
+main 80066cd8 void player_delete(SoundPlayer *p, s32 how)
+main 80066e9c s32 player_stop_who(SoundPlayer *p, s32 who)
+main 80066df4 s32 player_stop_all(SoundPlayer *p)
+main 80066f2c s32 player_begin(SoundPlayer *p, VoiceStep step, s32 who, s32 importance)
+main 80066fa0 s32 player_begin_child(SoundPlayer *p, s32 parent, VoiceStep step, s32 who, s32 importance)
+main 8006710c s32 player_begin_sample(SoundPlayer *p, const SoundSample *sample, VoiceStep step, const s16 *volumes, s32 who, s32 importance)
+main 80067048 s32 player_tell(SoundPlayer *p, s32 who, s32 mask, s32 what)
+main 800671ec void player_step(SoundPlayer *p)
+main 80067288 void player_level_changed(SoundPlayer *p)
+main 8006785c void samples_none(SoundPlayer *p)
+main 8006788c s32 sample_add(SoundPlayer *p, const SoundSample *s)
+main 80067928 SoundSample *sample_of(SoundPlayer *p, s32 n)
+main 80067a30 s32 note_speed(s32 note, s32 unused)   # try a0:-5000..40000 call:15360,4096
+main 80067b74 void samples_of_bank(SoundPlayer *p, s32 most, s32 bank)
+# parts of others, or do nothing: 80066a00 80066a48 80066a20 80066a34 80066a68 80067380 80067770 8006782c 80068a98 80068cc0 80068ce8 8006814c 8006821c 80069470 80067f9c 800669a8
+main 8005d26c void sound_sets_of(const SoundSetup *s)
+main 8005d344 void sound_player_start(SoundSetup *s)
+main 8005d370 void sound_player_ready(void)   # try loop
+main 8005d468 void sound_player_stop(void)
+main 8005d4b0 void sound_steps_start(void)   # try loop
+main 8005d50c void sound_steps_stop(void)   # try loop
+main 8005d56c void echo_set(s32 on)   # try a0:0..3
+main 8005d5a8 void echo_kind(s32 kind)   # try loop
+main 8005d5f0 void echo_begin(s32 unused)   # try loop
+main 8005d680 void sound_sets_load(const SoundSetup *s, s32 from)   # try loop
+main 8005d8a8 void sounds_load(SoundSetup *s)   # try loop
+main 8005d924 void sounds_of_vehicle(s32 vehicle, void *room)   # try loop
+main 8005d984 void sound_step(void)
+main 8005dadc void sound_order_send(SoundOrder *o)
+main 8005dd1c void sounds_quiet(void)   # try loop
+main 8005de68 void sound_order_do(const SoundQueued *q)   # try a0:w0-0:1..120 a0:w8-8:-20000..9000
+main 8005e0b0 void script_begin(Voice *v, const u32 *script)
+main 8005e0e4 s32 script_step(Voice *v)
+main 8005ddc4 s32 script_play(Voice *v)
+main 8005e5d0 void engine_sounds_choose(void)   # try m800e6210-800e6210:0..10
+main 8005e6f8 void engine_sounds_new(void)
+main 8005e8bc void engine_sounds_delete(void)
+main 8005e89c void voice_echo_told(Voice *v, s32 on)   # try a1:0..3
+main 8005e944 void engine_set(const SoundOrder *o)
+main 8005ea20 s32 bump_second(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8005ea20..0x8005ea20 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 m8008eae4-8008eae6:0..32000 M8008eae8:-1..1 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005ece4 s32 bump_first(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8005ece4..0x8005ece4 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 m8008eae4-8008eae6:0..32000 M8008eae8:-1..1 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005efe4 s32 engine_main(Voice *v)
+main 8005f224 s32 engine_main_2(Voice *v)
+main 8005f244 s32 engine_low_1(Voice *v)
+main 8005f264 s32 engine_low_2(Voice *v)
+main 8005f284 s32 engine_noise(Voice *v)
+main 8005f2a4 s32 dash(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..185 a0:w20-20:0x8005f2a4..0x8005f2a4 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800dc3d0:0..1 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005f558 s32 dash_start(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8005f558..0x8005f558 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005f68c s32 throttle_opens(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8005f68c..0x8005f68c M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0ec8:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005f83c s32 throttle_shuts(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8005f83c..0x8005f83c M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0ec8:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8005f9ec s32 revs_shake(void)
+main 8005fc0c s32 engine_loop(Voice *v, s32 which)   # try call:0x800dfea0,0 a1:0..1 a0:w12-12:0..3 a0:w36-36:4..4 a0:w20-20:0x8005efe4..0x8005efe4 M800e0ef4:-1..75 M800e0ebc:0..9000 M800e0ecc:0..4096 M800e0ed4:0..9000 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0f30:3000..3000 M800e0f50:3001..3001 M800e628c:1200..1200 M800e6294:2400..2400 M800e629c:3600..3600 b800e6692-800e6692:1..2
+main 8006036c s32 engine_loop_low(Voice *v, s32 which)   # try call:0x800dfea0,0 a1:0..1 a0:w12-12:0..3 a0:w36-36:4..4 a0:w20-20:0x8005f244..0x8005f244 M800e0f04:-1..75 M800e0ebc:0..9000 M800e0ecc:0..4096 M800e0ed4:0..9000 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0f70:3000..3000 M800e0f90:3001..3001 M800e6274:1200..1200 M800e627c:2400..2400 M800e6284:3600..3600 b800e6692-800e6692:1..2
+main 80060a64 s32 engine_loop_noise(Voice *v, s32 which)   # try call:0x800dfea0,0 a1:0..0 a0:w12-12:0..3 a0:w36-36:4..4 a0:w20-20:0x8005f284..0x8005f284 M800e0efc:-1..75 M800e0ebc:0..9000 M800e0ecc:0..4096 M800e0ed4:0..9000 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0fb0:3000..3000 M800e0fd0:3001..3001 M800e62a4:1200..1200 M800e62ac:2400..2400 M800e62b4:3600..3600 b800e6692-800e6692:1..2
+main 8006115c s32 burst_low(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..80 a0:w20-20:0x8006115c..0x8006115c M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80061318 s32 engine_start(Voice *v)
+main 800613b0 s32 landing(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x800613b0..0x800613b0 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e6314:-900..1500 m800dc2f4-800dc2f6:-900..900 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 800616b0 s32 landing_ring(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x800616b0..0x800616b0 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e631c:-20..1100 m800dc2f4-800dc2f6:-900..900 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80061960 s32 crash(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80061960..0x80061960 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80061d10 s32 squeak(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80061d10..0x80061d10 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80061e70 s32 horn(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80061e70..0x80061e70 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 800620d8 s32 horn_stop(Voice *v)
+main 800620ec s32 alarm_stop(Voice *v)
+main 80062100 s32 alarm(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..245 a0:w20-20:0x80062100..0x80062100 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062338 s32 alarm_voice(Voice *v, s32 which)
+main 80062518 s32 alarm_1(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062518..0x80062518 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062538 s32 alarm_2(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062538..0x80062538 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062558 s32 alarm_3(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062558..0x80062558 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062578 s32 alarm_4(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062578..0x80062578 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062598 s32 engine_starter(Voice *v)   # try a0:w12-12:0..13
+main 80062940 s32 burst(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062940..0x80062940 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062aa8 s32 skid_high(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062aa8..0x80062aa8 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0ec4:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80062ce8 s32 road_left(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80062ce8..0x80062ce8 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800dc330:0..5 M800dc2c8:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 800632e8 s32 road_right(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x800632e8..0x800632e8 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800dc348:0..5 M800dc2c8:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8006399c s32 skid(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x8006399c..0x8006399c M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0ec4:0..4096 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80063cf4 s32 wind_left(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..11 a0:w20-20:0x80063cf4..0x80063cf4 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0edc:-20..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80064028 s32 wind_right(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w20-20:0x80064028..0x80064028 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 M800e0edc:-20..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 800642c0 s32 start_beeps(Voice *v)   # try call:0x800dfea0 a0:w12-12:-2..12 a0:w20-20:0x800642c0..0x800642c0 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 8006440c void engine_revs(Engine *e, s32 revs)   # try call:0x800e0eb8,0 a1:0..9000 M800e0ebc:0..9000
+main 80064514 void engine_idle(Engine *e)
+main 80064544 void engine_follow(Engine *e)   # try call:0x800e0eb8 a0:w0-0:0x800dc210..0x800dc210 a0:w16-16:0..4096 a0:w24-24:0..4096
+main 80064624 void engine_throttle(Engine *e, s32 throttle)   # try a1:0..4096
+main 80064700 void others_new(void)
+main 80064730 void others_delete(void)
+main 8006475c void others_begin(void)
+main 80064784 void others_end(void)
+main 80064790 void others_step(void)
+main 80066494 void others_look(void)
+main 800647cc s32 other_engine(Voice *v, OtherEngine *e)   # try call:0x800dfea0,0x800e143c a0:w12-12:-2..3 a0:w36-36:0..4 a0:w20-20:0x80064a64..0x80064a64 a1:w4-4:0..0 a1:w40-40:0..1 a1:w44-44:-2147483648..2147483647 a1:w20-20:0..9000
+main 80064a64 s32 other_engine_1(Voice *v)
+main 80064a8c s32 other_engine_2(Voice *v)
+main 80064ab4 s32 other_engine_3(Voice *v)
+main 80064adc s32 other_engines_start(Voice *v)
+main 80064bc0 s32 whistle(Voice *v)   # try call:0x800dfea0 a0:w12-12:-2..62 a0:w20-20:0x80064bc0..0x80064bc0 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80064cb4 s32 fired_1(Voice *v)   # try call:0x800dfea0 a0:w12-12:-2..12 a0:w20-20:0x80064cb4..0x80064cb4 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80064e00 s32 fired_2(Voice *v)   # try call:0x800dfea0 a0:w12-12:-2..12 a0:w20-20:0x80064e00..0x80064e00 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+main 80064f4c s32 other_horn(Voice *v)   # try call:0x800dfea0 a0:w12-12:0..2 a0:w4-4:0x800dff48..0x800dff48 a0:w36-36:4..4 a0:w16-16:0..80 a0:w20-20:0x80064f4c..0x80064f4c M800dff64:-20..400 b800e6692-800e6692:1..2
+main 80065158 void other_clear(OtherEngine *e)
+main 8006517c void other_step(OtherEngine *e, const HeardCar *h)   # try a1:w4-4:0..700000
+main 8006525c void other_near(OtherEngine *e, const HeardCar *h, s32 x, s32 z)   # try call:0x800e143c,0x800e54e0,0,0 a0:w40-40:0..1 a1:w0-0:0..7 a1:w4-4:0..200000 a1:w16-16:-600000..600000 a2:-60..60 a3:-60..60
+main 8006581c void other_far(OtherEngine *e, const HeardCar *h, s32 x, s32 z)   # try call:0x800e143c,0x800e54e0,0,0 a0:w40-40:0..1 a1:w0-0:0..7 a1:w4-4:0..700000 a1:w16-16:-600000..600000 a2:-200..200 a3:-200..200
+main 800661ec void other_begin(OtherEngine *e, const HeardCar *h)
+main 80067e50 s32 sample_step(Voice *v)   # try call:0x800dfea0 a0:w12-12:-2..610 a0:w20-20:0x80067e50..0x80067e50 M800e0eb8:0x800dc210..0x800dc210 M800e6268:0x800e6270..0x800e6270 M800e6244:0..320 M800e6240:3000..5000 a0:w36-36:4..4 b800e6692-800e6692:1..2
+# parts of others: 8005d194 8005dcec 8005dd68 8005dfc8 8005e008 8005e034 8005e394 8005e3a0 8005e3ac 8005e3b4 8005e3bc 8005e3f0 8005e414 8005e450 8005e4a0 8005e508 8005e558 8005e5a0 8005ea18 800643d8 80064644 80064678 800644ec 800651f0 80065d04 80066300 80066320 80066340 80066360 80066844 80066944 8006893c 8005d588 8005d638 8005e060 800612f8 800667e0
+# parts of voice_new: 80067f24 (sets the usual envelope when the program starts; voice_new sets it again before it is used)
+# never called: 80066bfc 80066d78 80067388 80067798 800678d0 80067934 800679b0 80067d80 800687d4 800688e0 80068da8 80068f8c 80068fc0 80068ff0 80069044 8006907c 800690c8 80069190 80069274 800692d0 800693a4 800693d4 800693f8 8006941c 80069440 800694a4 80069590 800695f8 80069640 8006965c 800696bc 80069734 80069770 800697b0 800697d0
+# never called, or measure the time each picture takes for its makers and do nothing for the game: 80067ce0 80067d1c 80067d48 80067e08 8006996c 80069b80 80069be8 80069c18 80069c38 80069c74 80069c84 80069d18 80069d4c 80069d60 80069d8c 80069d98 80069da0 80069dd4 80069e2c 80069e68 80069eb4 80069ef8 80069f18 80069f38 80069f58 80069f78 80069f98 80069fb8 80069fd8 8006a09c 8006a108 8006a270
+main 800549b0 void order_clear(u32 *slots, s32 n)   # try loop
+main 8003cd60 void car_by_player(Car *c)   # try call:0x800dc210 a0:b276-276:0..1
+# part of voice_free: 80067448 ( copies the states of the voices)
+- main 80081da0 s32 card_ask(s32 port)
+- main 80082af0 s32 file_open(const char *name, u32 how)
+- main 80082b00 s32 file_seek(s32 file, s32 at, s32 from)
+- main 80082b10 s32 file_read(s32 file, void *to, s32 size)
+- main 80082b70 s32 file_write(s32 file, const void *data, s32 size)
+- main 80082b20 s32 file_close(s32 file)
+- main 80082b30 s32 file_erase(const char *name)
+- main 80082b50 CardEntry *file_first(const char *name, CardEntry *e)
+- main 80082b60 CardEntry *file_next(CardEntry *e)
+- main 80082d50 s32 device_format(const char *device)
+- main 80082b40 const u8 *console_letter(u32 shift_jis)
+- main 8006a5e0 void picture_chip_reset(s32 how)
+- main 8006a640 s32 codes_unpack(const u32 *data, u32 *codes)
+- main 8006a68c void codes_send(const u32 *codes, s32 fine)
+- main 8006a714 void strip_ask(void *to, u32 words)
+- main 8006a754 s32 strip_wait(s32 how)
+- main 8006a798 void *strip_call(void *f)
+- main 8007c130 void stream_ring_set(void *room, u32 sectors)
+- main 8007c260 void stream_ring_free(void)
+- main 8007c160 void stream_set(u32 fine, u32 from, u32 to, s32 ready, s32 over)
+- main 8007cd50 s32 stream_next(u32 **data, u32 **head)
+- main 8007ce10 u32 stream_free(u32 *data)
+- main 8007ced0 void stream_clear(void)
+- main 8007b1b4 s32 disc_command(s32 what, const u8 *value, u8 *answer)
+- main 8007b3e0 s32 disc_do(s32 what, const u8 *value, u8 *answer)
+- main 8007c1f0 s32 disc_read(s32 how)
+- main 8007c2b0 void disc_go_on(void)
+- main 8007f964 void image_put(const s16 *place, const void *data)
+- main 8007f754 s32 chip_wait(s32 how)
+- main 8007fc7c void chip_draw(const u32 *list)
+- main 8007fdd4 const s16 *display_use(const s16 *display)
+- main 8007f6c0 void display_mask(s32 shown)
+- main 80082530 s32 frame_wait(s32 how)
+- main 80082c5c s32 ticks_low(u32 clock)
+- main 80081ef0 void *picture_call(void *f)
+- main 8007b5b0 s32 disc_sectors_read(s32 n, void *to, s32 mode)
+- main 8007b590 s32 disc_sectors_left(s32 how, u8 *answer)
+- main 8007b7c0 DiscFile *disc_search(DiscFile *file, const char *path)
+- main 8007b2cc s32 disc_ask(s32 what, const u8 *value)
+- main 8007b138 s32 disc_answer(s32 how, u8 *answer)
+- main 80083bc0 s32 debug_print(const char *text)
+- main 8006d17c void sound_transfer_set(s32 size)
+- main 80076470 void sound_levels_set(const SoundLevels *s)
+- main 80010490 void program_run(s32 count, const char *const *words, u32 start, u32 stack, u32 globals)
+- main 80082ac0 void interrupts_off(void)
+- main 80082ae0 void interrupts_on(void)
+- main 80081e60 void interrupts_start(void)
+- main 80081f50 void interrupts_stop(void)
+- main 80082ad0 void code_changed(void)
+- main 80082b80 s32 event_open(u32 of, u32 what, u32 how, void *f)
+- main 80082b90 s32 event_on(s32 event)
+- main 80082ba0 s32 event_off(s32 event)
+- main 80082bb0 s32 event_close(s32 event)
+- main 80082d40 s32 event_test(s32 event)
+- main 8006c58c s32 serial_do(s32 what, s32 a, s32 b)
+- main 8006c10c void serial_add(void)
+- main 8006c138 void serial_remove(void)
+- main 80082bc0 s32 clock_set(u32 clock, s32 most, s32 how)
+- main 80082c94 s32 clock_start(u32 clock)
+- main 8007f050 void geometry_start(void)
+- main 8007f2f0 s32 chip_reset(s32 how)
+- main 80082d60 void pads_room_set(void *a, s32 a_size, void *b, s32 b_size)
+- main 80082d70 void pads_begin(void)
+- main 80082d80 void pads_end(void)
+- main 80082d30 void pads_clear_interrupt(s32 on)
+- main 80081db0 void cards_begin(s32 with_pads)
+- main 80081dc0 void cards_go(void)
+- main 80081df0 void cards_end(void)
+- main 80081dd0 void card_files_start(void)
+- main 80081de0 void cards_by_themselves(s32 on)
+- main 80081e00 s32 card_clear(s32 port)
+- main 80081e30 s32 card_read_head(s32 port)
+- main 8007af30 s32 disc_start(void)
+- main 8007b09c void disc_stop(void)
+- main 8007b52c s32 disc_sector_take(void *to, s32 words)
+- main 8007b18c void *disc_ready_call(void *f)
+- main 8007b54c void *disc_in_call(void *f)
+- main 800773e0 void chip_keys(s32 on, u32 voices)
+- main 80077574 void chip_key_states(u8 *states)
+- main 800775a0 s32 chip_echo_voices(s32 on, u32 voices)
+- main 8007768c void chip_voice_set(VoiceSettings *s)
+- main 80010520 void short_wait(s32 loops)
+- main 8006e010 s32 bank_program(s16 bank, s16 program, BankProgram *to)
+- main 8006e100 s32 bank_tone(s16 bank, s16 program, s16 tone, BankTone *to)
+- main 8006e330 s32 bank_sample_at(s16 bank, s16 sample)
+- main 80076b70 void chip_echo_kind(EchoSettings *e)
+- main 800770f0 s32 chip_echo(s32 on)
+- main 80076a30 s32 chip_transfer_wait(s32 how)
+- main 80077150 void chip_echo_depth(EchoSettings *e)
+- main 8006cc90 void bank_library_start(void)
+- main 8006d60c void bank_library_begin(void)
+- main 8006d6fc void bank_library_quiet(void)
+- main 8006d64c void bank_library_end(void)
+- main 8006d8d0 void bank_close(s16 bank)
+- main 8006d9b0 s32 bank_open(const u8 *head, s16 bank)
+- main 8006df10 s32 bank_send(const u8 *samples, s16 bank)
+- main 8006dfe0 s16 bank_sent(s16 how)
+- main 80083bf0 s32 noise(void)
+main 800168f8 void position_between(Position *out, const PathPoint *from, const PathPoint *to, s32 part)
+# the code that comes with the track: island
+eng_island 801f2510 void island_open(TrackHooks *to)
+eng_island 801f2000 void island_start(void)
+eng_island 801f2190 void island_step(void)
+eng_island 801f21d4 void island_part(s32 part)
+eng_island 801f227c void island_draw(void)
+eng_island 801f244c s32 island_echo(s32 distance)
+# the code that comes with the track: fly
+eng_fly 801f2600 void fly_open(TrackHooks *to)
+eng_fly 801f2000 void fly_start(void)
+eng_fly 801f2270 void fly_step(void)
+eng_fly 801f22cc void fly_part(s32 part)
+eng_fly 801f2560 void fly_draw(void)
+eng_fly 801f2568 s32 fly_echo(s32 distance)
+# the code that comes with the track: gulliver
+eng_gulliver 801f2a40 void gulliver_open(TrackHooks *to)
+eng_gulliver 801f2148 void gulliver_start(void)
+eng_gulliver 801f24dc void gulliver_step(void)
+eng_gulliver 801f2568 void gulliver_part(s32 part)
+eng_gulliver 801f2600 void gulliver_draw(void)
+eng_gulliver 801f29a0 s32 gulliver_echo(s32 distance)
+# the code that comes with the track: gulliver_r
+eng_gulliver_r 801f2990 void gulliver_r_open(TrackHooks *to)
+eng_gulliver_r 801f2000 void gulliver_r_start(void)
+eng_gulliver_r 801f2348 void gulliver_r_step(void)
+eng_gulliver_r 801f23c8 void gulliver_r_part(s32 part)
+eng_gulliver_r 801f2400 void gulliver_r_draw(void)
+eng_gulliver_r 801f28cc s32 gulliver_r_echo(s32 distance)
+# the code that comes with the track: horror
+eng_horror 801f3300 void horror_open(TrackHooks *to)
+eng_horror 801f2000 void horror_start(void)
+eng_horror 801f2998 void horror_step(void)
+eng_horror 801f2a00 void horror_part(s32 part)
+eng_horror 801f2c74 void horror_draw(void)
+eng_horror 801f3284 s32 horror_echo(s32 distance)
+# the code that comes with the track: horror_r
+eng_horror_r 801f2500 void horror_r_open(TrackHooks *to)
+eng_horror_r 801f2000 void horror_r_start(void)
+eng_horror_r 801f22f8 void horror_r_step(void)
+eng_horror_r 801f2354 void horror_r_part(s32 part)
+eng_horror_r 801f2480 void horror_r_draw(void)
+eng_horror_r 801f2488 s32 horror_r_echo(s32 distance)
+# the code that comes with the track: night
+eng_night 801f28f0 void night_open(TrackHooks *to)
+eng_night 801f2000 void night_start(void)
+eng_night 801f2364 void night_step(void)
+eng_night 801f23c4 void night_part(s32 part)
+eng_night 801f24d4 void night_draw(void)
+eng_night 801f2860 s32 night_echo(s32 distance)
+# the code that comes with the track: night_r
+eng_night_r 801f2730 void night_r_open(TrackHooks *to)
+eng_night_r 801f2000 void night_r_start(void)
+eng_night_r 801f2280 void night_r_step(void)
+eng_night_r 801f22bc void night_r_part(s32 part)
+eng_night_r 801f23cc void night_r_draw(void)
+eng_night_r 801f2690 s32 night_r_echo(s32 distance)
+# the code that comes with the track: island_r
+eng_island_r 801f2730 void island_r_open(TrackHooks *to)
+eng_island_r 801f2000 void island_r_start(void)
+eng_island_r 801f2320 void island_r_step(void)
+eng_island_r 801f2368 void island_r_part(s32 part)
+eng_island_r 801f2440 void island_r_draw(void)
+eng_island_r 801f2674 s32 island_r_echo(s32 distance)
+# the code that comes with the track: fly_r
+eng_fly_r 801f2860 void fly_r_open(TrackHooks *to)
+eng_fly_r 801f2000 void fly_r_start(void)
+eng_fly_r 801f23f0 void fly_r_step(void)
+eng_fly_r 801f244c void fly_r_part(s32 part)
+eng_fly_r 801f27cc void fly_r_draw(void)
+eng_fly_r 801f27d4 s32 fly_r_echo(s32 distance)
+# boot/boot.exe: platform/ps1/loader.c
+boot 801c0090 void loader_system_again(void)   # try loop
+boot 801c00cc void loader_main(s32 count, const char **words)   # try loop
+boot 801c0144 void loader_run(const char *name, s32 tasks, s32 events, s32 stack)   # try loop
+boot 801c03f0 s32 loader_read(void *to, s32 sector, s32 count)   # try loop
+boot 801c047c s32 loader_find(const char *name)   # try loop
+- boot 801d0830 void loader_system_get(s32 *events, s32 *tasks, s32 *stack)
+- boot 801d0840 void loader_system_set(s32 events, s32 tasks, s32 stack)
+- boot 801cfbd0 void loader_interrupts_start(void)
+- boot 801cfcc0 void loader_interrupts_stop(void)
+- boot 801d0850 void loader_interrupts_off(void)
+- boot 801d0860 void loader_code_changed(void)
+- boot 801ccc50 s32 loader_disc_start(void)
+- boot 801ccdbc void loader_disc_stop(void)
+- boot 801cced4 s32 loader_disc_order(s32 what, const u8 *with, u8 *answer)
+- boot 801cd100 s32 loader_disc_ask(s32 what, const u8 *with, u8 *answer)
+- boot 801cd2d0 s32 loader_disc_read(s32 sectors, void *to, s32 how)
+- boot 801cd2b0 s32 loader_disc_read_wait(s32 how, u8 *answer)
+- boot 801c0260 u8 *loader_disc_place(s32 sector, u8 *to)
+- boot 801c0348 s32 loader_sector_of(const u8 *place)
+- boot 801cd4e0 void *loader_file_find(DiscFile *f, const char *path)
+- boot 801c07c0 void loader_pads_start(void)
+- boot 801c0804 void loader_pads_stop(void)
+- boot 801c0e80 void loader_sounds_start(void)
+- boot 801c18ec void loader_sounds_finish(void)
+- boot 801c1910 void loader_disc_sound(s8 from, s8 what, s8 on)
+- boot 801c19c0 void loader_disc_volume(s8 from, s16 left, s16 right)
+- boot 801c0590 void *loader_copy(void *to, const void *from, s32 size)
+- boot 801c0710 void *loader_fill(void *to, s32 value, s32 size)
+- boot 801c07a0 s32 loader_text_length(const char *t)
+- boot 801c0000 void loader_program_go(s32 count, const void *words, u32 start, u32 stack, u32 globals)
