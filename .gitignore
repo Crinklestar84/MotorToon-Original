@@ -2,7 +2,8 @@
 /gen/
 /work/
 /build/
-/ext/
+/ext/*
+!/ext/sdl3_32/
 *.bin
 *.cue
 *.exe

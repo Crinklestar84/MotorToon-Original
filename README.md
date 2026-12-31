@@ -50,4 +50,4 @@ system-specific files. Everything else is C11 for little-endian machines.
 Tests: `python tests/test_recomp.py` (translator); `sh tools/run.sh <outdir> <frames> <every> [-p buttons]`
 (windowless run with screenshots). A build with `-DCMAKE_C_FLAGS=-DCHECK_CALLS` checks saved registers.
 
-The test scripts look for your disc image at `disc/game.cue`; set `CUE` (or `MT_DISC`) to use another place. SDL3 (32-bit, MinGW development files) goes in `ext/sdl3_32`.
+The test scripts look for your disc image at `disc/game.cue`; set `CUE` (or `MT_DISC`) to use another place. SDL3 3.4.22 (32-bit, MinGW development files, unchanged) is included in `ext/sdl3_32` under its own license, `ext/sdl3_32/share/licenses/SDL3/LICENSE.txt`.
