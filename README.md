@@ -1,75 +1,110 @@
-# Motor Toon Grand Prix 2 (USA) - native C port
+<div align="center">
 
-**Downloads:** [Windows](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/v1.0), [Linux](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/linux-v1.0). You need your own copy of the game.
+# Motor Toon Grand Prix 2
 
-The game's own MIPS code translated to C (`tools/recomp.py`), running on a native replacement of the
-console's hardware (`src/`). No emulator, no BIOS file. Personal use: nothing from the disc is in git;
-`gen/`, `work/`, `disc/` and `play/` are made from your disc and must not be shared.
+**The 1996 PlayStation racer, running natively on Windows and Linux**
 
-Build: `build.cmd "path\to\Motor Toon Grand Prix (USA).bin"` -> `play\MotorToon.exe`
-Run: start it and choose the .cue file, or the original CD in a drive (`MotorToon.exe drive`).
+No emulator. No BIOS. Just your own copy of the game.
 
-| Keyboard | Pad |
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-2563eb?style=for-the-badge)](https://github.com/Crinklestar84/MotorToon-Original/releases/download/v1.0/MotorToonSetup.exe)
+[![Download for Linux](https://img.shields.io/badge/Download-Linux-e8590c?style=for-the-badge)](https://github.com/Crinklestar84/MotorToon-Original/releases/download/linux-v1.0/MotorToon-linux.tar.gz)
+
+<img src="docs/images/start.jpg" width="720" alt="The start of a race on the island track, with palm trees and balloons">
+
+</div>
+
+## What it is
+
+The whole game rewritten in C, so it runs directly on your PC. It plays like the original, with a sharper picture if you want one.
+
+- **Everything on the disc:** the main game, plus Grand Prix R, Tank Combat and Submarine-X
+- **Up to 4x sharper picture**, or the original one: press F2 to switch
+- **Controllers:** plug one in and play. On Linux, steering, gas and brake are analog
+- **Old PCs welcome:** the Linux version has been played on an old PC with Intel graphics
+- **PlayStation-style saves**, in a standard memory card file
+
+| Original picture | 4x sharper |
+|:---:|:---:|
+| <img src="docs/images/picture-original.jpg" width="400" alt="A race in the original PlayStation picture"> | <img src="docs/images/picture-4x.jpg" width="400" alt="The same moment, four times sharper"> |
+
+## How to play
+
+You need your own copy of **Motor Toon Grand Prix (USA)**: a `.bin`/`.cue` backup or the original CD. This project doesn't include the game and can't help you find it.
+
+**Windows**
+1. Download and run [MotorToonSetup.exe](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/v1.0).
+2. Choose your backup, or put the CD in the drive.
+3. Play. Windows may warn you about an unknown publisher, because the installer isn't signed.
+
+**Linux**
+1. Download and unpack [MotorToon-linux.tar.gz](https://github.com/Crinklestar84/MotorToon-Original/releases/tag/linux-v1.0).
+2. Copy your `.bin` and `.cue` files into the folder.
+3. Start `MotorToon`. If a library is missing, it tells you what to install.
+
+The CD option has only been tested with a simulated drive, so a `.bin`/`.cue` backup is the safer choice.
+
+## Controls
+
+| Keyboard | PlayStation button |
 |---|---|
-| arrows | directions (gamepad: d-pad or left stick) |
+| Arrows | Directions |
 | S / D / A / W | Cross / Circle / Square / Triangle |
-| Q E / 1 3 | L1 R1 / L2 R2 |
+| Q, E / 1, 3 | L1, R1 / L2, R2 |
 | Enter / Backspace | Start / Select |
-| F1 | choose a game: main game, Tank Combat, Submarine-X, Grand Prix R (also when still locked) |
-| F2 | picture: original, 2x, 3x or 4x sharper (remembered) |
-| Tab (hold), F11 or Alt+Enter | fast forward, full screen |
 
-Saves: `card1.mcd` next to the program (a standard 128 KB memory card image). Problems: see `log.txt` there.
-
-## The installer
-
-`ninja -C build_clean MotorToonSetup` makes `dist/MotorToonSetup.exe`: one file with the clean version inside, but no files, pictures or music
-of the disc. It asks for the player's own backup (.cue, .bin) or the original CD in a drive, checks every sector with the disc's own check codes,
-copies the disc next to the game (or, if wanted, leaves it where it is), makes shortcuts and an entry in Windows' list of programs.
-Installing again updates the game and keeps saves. Removing it asks about the saves. No administrator rights. Options without a window: top of `setup/setup.c`.
-Tests: `python tests/test_setup.py "path/to/game.bin" new_folder`. The CD part has only been tested with a simulated drive.
-
-## The clean version
-
-`game/` is the whole game in readable C: main game, all tracks, Grand Prix R, Tank Combat and Submarine-X. `platform/` is what it asks of a
-system (`platform/pc`: Sony's library rewritten for Windows). `sh tools/clean_build.sh` builds it without any translated code, and with the
-32-bit SDL3 development files in `ext/sdl3_32`, `ninja -C build_clean MotorToonClean` makes `play_clean/MotorToon.exe`, with its own saves.
-
-| Proof | What it does |
+| Key | What it does |
 |---|---|
-| `tools/check_whole.sh`, `check_r.sh`, `check_bonus.sh tank` or `sub` | every function against the original's, call by call, inside the translated game |
-| `tools/check_silent.sh` | what the comparison above cannot see: a call or a write that the C forgot and that changed nothing in the situations tried |
-| `tools/check_steps.py` | what Grand Prix R does differently (60 steps a second instead of 30, functions changed or emptied) and the shared C does not know of |
-| `tools/check_clean.sh`, `MODES=clean tools/check_r.sh`, `check_clean_bonus.sh tank` or `sub` | the clean build against the original, picture by picture |
+| F1 | Choose one of the four games (save first) |
+| F2 | Picture sharpness: original, 2x, 3x or 4x |
+| F11 | Full screen |
+| Tab (hold) | Fast forward |
 
-Known differences: `docs/differences.md`.
+<details>
+<summary><b>Xbox-style controller (Linux version)</b></summary>
 
-## The translated version
+<br>
 
-Porting to another system: `src/host_sdl.c` (window, sound, pads) and `src/drive_win32.c` are the only
-system-specific files. Everything else is C11 for little-endian machines.
+| Controller | In a race |
+|---|---|
+| Left stick or D-pad | Steering |
+| RT | Gas |
+| LT | Brake, then reverse once stopped |
+| A | Use item |
+| B | Reverse |
+| X or LB | Look back |
+| Y or RB | Change camera |
+| Menu | Pause |
 
-Tests: `python tests/test_recomp.py` (translator); `sh tools/run.sh <outdir> <frames> <every> [-p buttons]`
-(windowless run with screenshots). A build with `-DCMAKE_C_FLAGS=-DCHECK_CALLS` checks saved registers.
+In menus, A is OK and B is back. To adjust the steering, open **Options > Controller Settings > Sensitivity** in the game.
+Tank Combat and Submarine-X use the ordinary PlayStation buttons.
 
-The test scripts look for your disc image at `disc/game.cue`; set `CUE` (or `MT_DISC`) to use another place. SDL3 3.4.22 (32-bit, MinGW development files, unchanged) is included in `ext/sdl3_32` under its own license, `ext/sdl3_32/share/licenses/SDL3/LICENSE.txt`.
+</details>
 
-## Linux
+On Windows, a controller works as an ordinary PlayStation one.
 
-`play_linux/` and `dist/MotorToon-linux.tar.gz`: a 32-bit x86 program (SSE2, C library 2.17 of 2013 or newer) for 32-bit and 64-bit Linux, with its own SDL3.
-The picture is worked out by the processor and shown with OpenGL (or without, if there is none). `setup/linux/README.txt` is the player's guide.
+## Saving
 
-Building, also from Windows, with zig as the compiler: zig in `ext/tools/zig`, SDL3's source in `ext/src`, Debian's i386 headers in `ext/sysroot`; then
-`sh tools/sdl_linux.sh`, `python tools/clean.py work/clean`, `cmake -G Ninja -B build_linux -DCLEAN=ON -DCMAKE_TOOLCHAIN_FILE=tools/linux.cmake`,
-`ninja -C build_linux mt_clean MotorToonLinux`, `python tools/pack_linux.py`.
-What is only for Linux: `platform/pc/memory_linux.c` (memory at the PS1's addresses), `src/drive_linux.c` (a CD in a drive; not tested with a real one).
-Modern controllers steer and accelerate by degrees: `src/gamepad.c` answers as the neGcon, which the game knows (only in the Linux version, and not in the bonus games).
-To try it without a window: `mt_clean game.cue FRAMES -A FRAME:FRAMES:X:LT:RT:BUTTONS,... -V FILE`.
+Save from **Options** in the game, as on the PlayStation. There is no autosave. Your saves are in `card1.mcd`, in the game's folder.
 
-The finished SDL3 3.4.22 for it is in `ext/sdl3_linux`, so only zig is needed (on the path or in `ext/tools/zig`); `ext/src` and `ext/sysroot` are for building SDL3 again.
+## More pictures
 
-## Developers
+| | |
+|:---:|:---:|
+| <img src="docs/images/waterfall.jpg" width="400" alt="Cars crossing a bridge in front of a waterfall"> | <img src="docs/images/grand-prix-r.jpg" width="400" alt="Grand Prix R, with a formula car"> |
+| <img src="docs/images/drivers.jpg" width="400" alt="Choosing a driver"> | <img src="docs/images/picture-4x.jpg" width="400" alt="Racing past the palm trees"> |
 
-C version, Windows and Linux versions, installer: Crinklestar.
+## Problems?
 
-The original PlayStation game belongs to Sony Computer Entertainment; this is an unofficial fan project.
+[Open an issue](https://github.com/Crinklestar84/MotorToon-Original/issues) and say what happened and which system you use. `log.txt` in the game's folder often helps; look through it before you post it.
+
+## For developers
+
+The readable C is in `game/`, and the parts for each system are in `platform/` and `src/`.
+[Building and testing](docs/developers.md) · [Known differences from the original](docs/differences.md)
+
+## Credits
+
+C version, Windows and Linux versions, installer: **Crinklestar**.
+
+Unofficial fan project, not connected with Sony. The original game, its characters and the pictures of it belong to Sony Computer Entertainment.
+SDL3 is included under [its own license](ext/sdl3_32/share/licenses/SDL3/LICENSE.txt).
